@@ -1,399 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quản Lý Dân Số Thôn</title>
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#1d4ed8" />
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-  <style>
-    :root { --primary:#1d4ed8; --glass-bg:rgba(255,255,255,0.74); --glass-strong:rgba(255,255,255,0.9); --glass-border:rgba(255,255,255,0.7); --line:rgba(15,23,42,0.08); --text:#0f172a; --muted:#64748b; --radius:16px; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-    body { min-height:100vh; color:var(--text); font-size:14px; background:radial-gradient(circle at 12% 14%,rgba(59,130,246,.22),transparent 42%),radial-gradient(circle at 88% 18%,rgba(14,165,233,.18),transparent 40%),#eef2ff; }
-    .hidden { display:none!important; } .flex { display:flex; } .items-center { align-items:center; } .justify-between { justify-content:space-between; } .gap-2 { gap:8px; } .gap-3 { gap:12px; } .flex-wrap { flex-wrap:wrap; } .mt-4 { margin-top:16px; } .mb-4 { margin-bottom:16px; }
-    button { cursor:pointer; border:none; border-radius:10px; padding:8px 14px; font-weight:600; font-size:13px; display:inline-flex; align-items:center; gap:6px; }
-    .btn-primary { background:linear-gradient(135deg,#1d4ed8,#2563eb); color:#fff; } .btn-success { background:linear-gradient(135deg,#15803d,#16a34a); color:#fff; } .btn-danger { background:rgba(220,38,38,.12); color:#dc2626; } .btn-outline { background:var(--glass-strong); border:1px solid var(--line); color:var(--text); } .btn-sm { padding:5px 10px; font-size:12px; border-radius:8px; }
-    input,select,textarea { width:100%; padding:9px 12px; border:1px solid rgba(15,23,42,.12); border-radius:10px; font-size:13px; background:rgba(255,255,255,.88); outline:none; }
-    .glass-card { background:var(--glass-bg); backdrop-filter:blur(18px); border:1px solid var(--glass-border); border-radius:var(--radius); box-shadow:0 10px 30px -10px rgba(29,78,216,.14); }
-    #loginScreen { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px; } .login-card { width:100%; max-width:420px; padding:28px; }
-    .form-group { margin-bottom:13px; } .form-group label { display:block; font-weight:600; font-size:12px; margin-bottom:5px; }
-    header { position:sticky; top:0; z-index:30; background:var(--glass-strong); backdrop-filter:blur(16px); border-bottom:1px solid var(--line); padding:10px 20px; }
-    .nav-tabs { display:flex; gap:6px; padding:8px 20px 0; background:rgba(255,255,255,.6); border-bottom:1px solid var(--line); overflow-x:auto; }
-    .tab-btn { background:transparent; color:var(--muted); border-radius:10px 10px 0 0; padding:9px 15px; border-bottom:2.5px solid transparent; white-space:nowrap; } .tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); background:rgba(255,255,255,.9); }
-    main { max-width:1340px; margin:0 auto; padding:20px; } .panel { padding:18px; }
-    .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:12px; margin-bottom:16px; } .stat-box { padding:14px 16px; } .stat-box .label { font-size:12px; color:var(--muted); } .stat-box .value { font-size:22px; font-weight:800; margin-top:2px; }
-    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.88); } table { width:100%; border-collapse:collapse; font-size:13px; } th { background:#f1f5f9; padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap; } td { padding:9px 12px; border-bottom:1px solid var(--line); }
-    .hh-card { margin-bottom:12px; overflow:hidden; } .hh-header { padding:12px 16px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; background:rgba(255,255,255,.6); border-bottom:1px solid var(--line); flex-wrap:wrap; gap:8px; }
-    .badge { padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; display:inline-block; } .bg-green { background:#dcfce7; color:#166534; } .bg-red { background:#fee2e2; color:#991b1b; } .bg-amber { background:#fef3c7; color:#92400e; } .bg-blue { background:#dbeafe; color:#1e40af; }
-    .notes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; } .note-card { padding:15px; display:flex; flex-direction:column; justify-content:space-between; border-left:4px solid var(--primary); } .note-card.high { border-left-color:#dc2626; } .note-card.done { opacity:.65; }
-    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.45); display:flex; align-items:center; justify-content:center; padding:16px; z-index:50; } .modal { width:100%; max-width:660px; max-height:90vh; overflow-y:auto; padding:22px; background:var(--glass-strong); }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media(max-width:640px){ .grid-2 { grid-template-columns:1fr; } }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quản lý dân cư</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
-  <div id="loginScreen">
-    <div class="glass-card login-card">
-      <h2 style="color:#1e3a8a; margin-bottom:4px;">Quản Lý Dân Số Thôn</h2>
-      <p style="color:var(--muted); font-size:13px; margin-bottom:18px;">Đăng nhập để đồng bộ qua Google Sheets</p>
-      <div class="form-group"><label>Link Google Apps Script API</label><input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" /></div>
-      <div class="form-group"><label>Tên đăng nhập</label><input type="text" id="loginUser" value="admin" /></div>
-      <div class="form-group"><label>Mật khẩu</label><input type="password" id="loginPass" /></div>
-      <div id="loginError" class="hidden" style="color:#dc2626; font-size:12px; margin-bottom:10px;"></div>
-      <button class="btn-primary" style="width:100%; justify-content:center; padding:10px;" onclick="handleLogin()">Đăng nhập</button>
-    </div>
-  </div>
+  <main id="loginView" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">DC</div>
+      <h1>QUẢN LÝ DÂN CƯ</h1>
+      <p>Hệ thống quản lý hộ gia đình và nhân khẩu</p>
+      <form id="loginForm">
+        <label>Tên đăng nhập<input id="username" autocomplete="username" required></label>
+        <label>Mật khẩu<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary wide">Đăng nhập</button>
+        <div id="loginError" class="error"></div>
+      </form>
+    </section>
+  </main>
 
-  <div id="appScreen" class="hidden">
-    <header class="flex justify-between items-center flex-wrap gap-2">
-      <div class="flex items-center gap-2">
-        <b style="color:#1e3a8a; font-size:16px;">SỔ DÂN CƯ THÔN</b>
-        <span id="appVersionBadge" class="badge bg-blue">v1.0.0</span>
-        <span id="syncStatus" class="badge bg-green">Đã đồng bộ</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span id="currentUserLabel" style="font-size:12px; font-weight:600;"></span>
-        <button class="btn-outline btn-sm" onclick="syncData()">Đồng bộ</button>
-        <button class="btn-danger btn-sm" onclick="logout()">Đăng xuất</button>
-      </div>
-    </header>
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><span class="brand-mark small">DC</span><div><b>QUẢN LÝ DÂN CƯ</b><small>Khu dân cư</small></div></div>
+      <nav>
+        <button class="nav active" data-tab="data">▦ <span>Dữ liệu</span></button>
+        <button class="nav" data-tab="filter">⌕ <span>Lọc dữ liệu</span></button>
+        <button class="nav" data-tab="reports">▤ <span>Báo cáo</span></button>
+        <button class="nav admin-only" data-tab="members">♙ <span>Thành viên</span></button>
+        <button class="nav admin-only" data-tab="settings">⚙ <span>Cài đặt</span></button>
+      </nav>
+      <div class="side-bottom"><div id="userLabel"></div><button id="logoutBtn" class="ghost wide">Đăng xuất</button></div>
+    </aside>
 
-    <nav class="nav-tabs">
-      <button class="tab-btn active" data-tab="tabData" onclick="switchTab('tabData', this)">1. Dữ liệu dân cư</button>
-      <button class="tab-btn" data-tab="tabReport" onclick="switchTab('tabReport', this)">2. Báo cáo & Xuất file</button>
-      <button class="tab-btn" data-tab="tabNotes" onclick="switchTab('tabNotes', this)">3. Ghi chú</button>
-      <button class="tab-btn hidden" id="navAdmin" data-tab="tabAdmin" onclick="switchTab('tabAdmin', this)">4. Phân quyền (Admin)</button>
-    </nav>
+    <section class="main">
+      <header class="topbar"><div><span class="eyebrow">HỆ THỐNG QUẢN LÝ</span><h2 id="pageTitle">Dữ liệu dân cư</h2></div><div class="top-actions"><span id="rolePill" class="pill">Thành viên</span><button id="refreshBtn" class="secondary">↻ Đồng bộ</button></div></header>
+      <div id="notice" class="notice hidden"></div>
 
-    <main>
-      <section id="tabData">
-        <div class="stats-grid" id="quickStats"></div>
-        <div class="glass-card panel mb-4">
-          <div class="flex justify-between items-center flex-wrap gap-3">
-            <div class="flex items-center gap-2 flex-wrap" style="flex:1; min-width:240px;">
-              <input type="text" id="searchDataInput" placeholder="Tìm họ tên, CCCD, chủ hộ, số sổ..." oninput="renderDataView()" style="max-width:320px;" />
-              <select id="viewModeSelect" onchange="renderDataView()" style="max-width:190px;">
-                <option value="household">Xem theo Hộ gia đình</option>
-                <option value="flat">Xem danh sách tất cả</option>
-              </select>
-            </div>
-            <div class="flex items-center gap-2 flex-wrap edit-only">
-              <button class="btn-outline" onclick="downloadSampleExcel()">Tải file mẫu</button>
-              <label class="btn-success" style="cursor:pointer; border-radius:10px; padding:8px 14px; font-weight:600; font-size:13px;">
-                Import Excel <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleExcelUpload(event)" />
-              </label>
-              <button class="btn-primary" onclick="openMemberModal()">+ Thêm nhân khẩu</button>
-            </div>
+      <section id="tab-data" class="tab-panel">
+        <div class="stats">
+          <article class="stat"><span>Tổng hộ gia đình</span><b id="householdCount">0</b></article>
+          <article class="stat"><span>Tổng nhân khẩu</span><b id="residentCount">0</b></article>
+          <article class="stat"><span>Nam</span><b id="maleCount">—</b></article>
+          <article class="stat"><span>Nữ</span><b id="femaleCount">—</b></article>
+        </div>
+        <div class="toolbar">
+          <input id="searchBox" placeholder="Tìm theo họ tên hoặc mã hộ...">
+          <div class="toolbar-actions">
+            <button class="secondary admin-only" id="templateBtn">↓ Mẫu Excel</button>
+            <button class="secondary admin-only" id="importBtn">↑ Import Excel</button>
+            <button class="secondary admin-only" id="addColumnBtn">＋ Thêm cột</button>
+            <button class="primary admin-only" id="addResidentBtn">＋ Thêm nhân khẩu</button>
+            <input id="excelFile" type="file" accept=".xlsx,.xls,.csv" hidden>
           </div>
         </div>
-        <div id="dataContainer"></div>
+        <div id="households" class="household-list"></div>
       </section>
 
-      <section id="tabReport" class="hidden">
-        <div class="glass-card panel mb-4">
-          <h3 style="font-size:15px; margin-bottom:12px;">Bộ lọc báo cáo dân cư</h3>
-          <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr));">
-            <div><label style="font-size:12px; font-weight:600;">Tên / CCCD</label><input type="text" id="repName" oninput="applyReportFilter()" /></div>
-            <div><label style="font-size:12px; font-weight:600;">Hộ gia đình</label><select id="repHousehold" onchange="applyReportFilter()"><option value="">-- Tất cả --</option></select></div>
-            <div><label style="font-size:12px; font-weight:600;">Giới tính</label><select id="repGender" onchange="applyReportFilter()"><option value="">-- Tất cả --</option><option value="Nam">Nam</option><option value="Nữ">Nữ</option></select></div>
-            <div><label style="font-size:12px; font-weight:600;">Từ tuổi</label><input type="number" id="repAgeMin" oninput="applyReportFilter()" /></div>
-            <div><label style="font-size:12px; font-weight:600;">Đến tuổi</label><input type="number" id="repAgeMax" oninput="applyReportFilter()" /></div>
-            <div><label style="font-size:12px; font-weight:600;">Tình trạng</label><select id="repStatus" onchange="applyReportFilter()"><option value="">-- Tất cả --</option><option value="Còn sống">Còn sống</option><option value="Đã chết">Đã chết</option><option value="Tạm trú">Tạm trú</option><option value="Tạm vắng">Tạm vắng</option><option value="Chuyển khẩu">Chuyển khẩu</option></select></div>
+      <section id="tab-filter" class="tab-panel hidden">
+        <div class="panel">
+          <h3>Bộ lọc nhân khẩu</h3>
+          <div class="filter-grid">
+            <label>Giới tính<select id="fGender"><option value="">Tất cả</option><option>Nam</option><option>Nữ</option><option>Khác</option></select></label>
+            <label>Tuổi từ<input id="fAgeMin" type="number" min="0" placeholder="Không giới hạn"></label>
+            <label>Tuổi đến<input id="fAgeMax" type="number" min="0" placeholder="Không giới hạn"></label>
+            <label>Tình trạng hộ<select id="fPoverty"><option value="">Tất cả</option><option>Hộ nghèo</option><option>Hộ cận nghèo</option><option>Không</option></select></label>
+            <label>Mã hộ<input id="fHousehold" placeholder="Nhập mã hộ"></label>
+            <label>Địa chỉ / tổ<input id="fAddress" placeholder="Nhập địa chỉ"></label>
           </div>
-          <div class="flex justify-between items-center flex-wrap gap-2 mt-4">
-            <div id="reportSummaryText" style="font-weight:700; color:var(--primary);"></div>
-            <div class="flex gap-2">
-              <button class="btn-outline" onclick="resetReportFilter()">Xóa bộ lọc</button>
-              <button class="btn-success export-only" onclick="exportReportExcel()">Xuất file Excel (.xlsx)</button>
-            </div>
-          </div>
+          <div class="actions"><button id="applyFilter" class="primary">Lọc dữ liệu</button><button id="clearFilter" class="secondary">Xóa điều kiện</button></div>
         </div>
-        <div class="glass-card panel">
-          <div class="table-wrap">
-            <table><thead><tr><th>TT</th><th>Hộ gia đình / Số SHK</th><th>Họ và tên</th><th>Quan hệ</th><th>Ngày sinh</th><th>Tuổi</th><th>Giới tính</th><th>Số CCCD</th><th>Tình trạng</th></tr></thead><tbody id="reportTableBody"></tbody></table>
-          </div>
+        <div class="panel"><div class="panel-head"><h3>Kết quả lọc</h3><span id="filterCount" class="pill">0 kết quả</span></div><div class="table-wrap"><table id="filterTable"></table></div></div>
+      </section>
+
+      <section id="tab-reports" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-head"><div><h3>Báo cáo dân cư</h3><p class="muted">Báo cáo dựa trên tập kết quả lọc gần nhất.</p></div><div class="actions"><button id="exportCsv" class="secondary">Xuất CSV</button><button id="printReport" class="primary">In / PDF</button></div></div>
+          <div id="reportSummary" class="stats compact"></div><div class="table-wrap"><table id="reportTable"></table></div>
         </div>
       </section>
 
-      <section id="tabNotes" class="hidden">
-        <div class="flex justify-between items-center mb-4"><h3>Ghi chú & Việc cần làm</h3><button class="btn-primary edit-only" onclick="openNoteModal()">+ Thêm ghi chú</button></div>
-        <div class="notes-grid" id="notesContainer"></div>
-      </section>
-
-      <section id="tabAdmin" class="hidden">
-        <div class="glass-card panel">
-          <div class="flex justify-between items-center mb-4"><h3>Quản lý tài khoản & Phân quyền</h3><button class="btn-primary" onclick="openUserModal()">+ Tạo tài khoản</button></div>
-          <div class="table-wrap">
-            <table><thead><tr><th>Tài khoản</th><th>Họ tên</th><th>Vai trò</th><th>Quyền Sửa</th><th>Quyền Xuất</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="usersTableBody"></tbody></table>
+      <section id="tab-members" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-head"><div><h3>Quản lý thành viên</h3><p class="muted">Tạo tài khoản và cấp quyền theo từng trường dữ liệu.</p></div><button id="newMemberBtn" class="primary">＋ Tạo thành viên</button></div>
+          <div class="table-wrap"><table id="membersTable"></table></div>
+        </div>
+        <div id="memberEditor" class="panel hidden">
+          <h3 id="memberEditorTitle">Tạo tài khoản</h3>
+          <div class="filter-grid">
+            <label>Tên đăng nhập<input id="mUsername"></label><label>Tên hiển thị<input id="mName"></label><label>Mật khẩu tạm<input id="mPassword" type="password"></label>
           </div>
+          <h4>Quyền truy cập trường dữ liệu</h4><div id="permissionGrid" class="permission-grid"></div>
+          <div class="actions"><button id="saveMember" class="primary">Lưu thành viên</button><button id="cancelMember" class="secondary">Hủy</button></div>
         </div>
       </section>
-    </main>
+
+      <section id="tab-settings" class="tab-panel hidden">
+        <div class="panel">
+          <h3>Trường dữ liệu tùy chỉnh</h3><p class="muted">Thêm cột sẽ bổ sung trường dữ liệu cho từng nhân khẩu. Quyền xem trường mới mặc định chỉ dành cho Admin cho đến khi bạn cấp quyền.</p>
+          <div class="inline-form"><input id="newColumnName" placeholder="Tên cột mới, ví dụ: Số điện thoại"><button id="saveColumn" class="primary">＋ Thêm cột</button></div>
+          <div id="columnsList" class="column-list"></div>
+        </div>
+        <div class="panel"><h3>Thông tin hệ thống</h3><p>Đồng bộ dữ liệu qua Cloudflare Worker đến Google Sheets. Không lưu khóa bí mật trong trình duyệt.</p><p class="muted">Đổi mật khẩu quản trị định kỳ và chỉ cấp tài khoản cho người có thẩm quyền.</p></div>
+      </section>
+    </section>
   </div>
 
-  <div id="importModal" class="modal-backdrop hidden">
-    <div class="glass-card modal" style="max-width:860px;">
-      <h3>Xem trước dữ liệu Import Excel</h3>
-      <p id="importInfoText" style="font-size:13px; color:var(--muted); margin:6px 0 12px;"></p>
-      <div class="table-wrap" style="max-height:360px;"><table><thead><tr><th>TT</th><th>Chủ hộ / SHK</th><th>Họ tên</th><th>Ngày sinh</th><th>Giới tính</th><th>CCCD</th><th>Tình trạng</th></tr></thead><tbody id="importPreviewBody"></tbody></table></div>
-      <div class="flex justify-between items-center flex-wrap gap-2 mt-4">
-        <select id="importModeSelect" style="max-width:260px;"><option value="append">Nối thêm dữ liệu</option><option value="replace">Ghi đè toàn bộ</option></select>
-        <div class="flex gap-2"><button class="btn-outline" onclick="closeModal('importModal')">Hủy</button><button class="btn-primary" onclick="confirmImportExcel()">Lưu lên Google Sheets</button></div>
+  <dialog id="residentDialog">
+    <form method="dialog" id="residentForm">
+      <div class="dialog-head"><h3 id="residentDialogTitle">Thêm nhân khẩu</h3><button type="button" class="icon-btn" id="closeResident">✕</button></div>
+      <input id="rId" type="hidden">
+      <div class="form-grid">
+        <label>Mã hộ khẩu *<input id="rHousehold" required></label>
+        <label>Họ và tên *<input id="rName" required></label>
+        <label>Quan hệ với chủ hộ<input id="rRelation"></label>
+        <label>Ngày sinh<input id="rDob" type="date"></label>
+        <label>Giới tính<select id="rGender"><option value="">Chọn</option><option>Nam</option><option>Nữ</option><option>Khác</option></select></label>
+        <label>Số CCCD<input id="rIdNumber"></label>
+        <label>Ngày cấp CCCD<input id="rIdDate" type="date"></label>
+        <label>Nơi cấp CCCD<input id="rIdPlace"></label>
+        <label>Điện thoại<input id="rPhone" inputmode="tel"></label>
+        <label>Địa chỉ cư trú<input id="rAddress"></label>
+        <label>Tình trạng hộ<select id="rPoverty"><option value="">Chưa xác định</option><option>Hộ nghèo</option><option>Hộ cận nghèo</option><option>Không</option></select></label>
+        <div id="customInputs" class="custom-inputs"></div>
       </div>
-    </div>
-  </div>
-
-  <div id="memberModal" class="modal-backdrop hidden">
-    <div class="glass-card modal">
-      <h3 id="memberModalTitle" class="mb-4">Thông tin nhân khẩu</h3>
-      <input type="hidden" id="m_ID" />
-      <div class="grid-2">
-        <div class="form-group"><label>Chủ hộ *</label><input type="text" id="m_ChuHo" /></div>
-        <div class="form-group"><label>Số SHK</label><input type="text" id="m_MaHo" /></div>
-        <div class="form-group"><label>Họ và tên *</label><input type="text" id="m_HoTen" /></div>
-        <div class="form-group"><label>Quan hệ</label><input type="text" id="m_QuanHe" /></div>
-        <div class="form-group"><label>Ngày sinh</label><input type="text" id="m_NgaySinh" placeholder="dd/mm/yyyy" /></div>
-        <div class="form-group"><label>Giới tính</label><select id="m_GioiTinh"><option value="Nam">Nam</option><option value="Nữ">Nữ</option></select></div>
-        <div class="form-group"><label>Số CCCD</label><input type="text" id="m_SoCCCD" /></div>
-        <div class="form-group"><label>Ngày cấp</label><input type="text" id="m_NgayCap" /></div>
-        <div class="form-group"><label>Nơi cấp</label><input type="text" id="m_NoiCap" value="Cục CS QLHC về TTXH" /></div>
-        <div class="form-group"><label>Tình trạng</label><select id="m_TinhTrang"><option value="Còn sống">Còn sống</option><option value="Đã chết">Đã chết</option><option value="Tạm trú">Tạm trú</option><option value="Tạm vắng">Tạm vắng</option><option value="Chuyển khẩu">Chuyển khẩu</option></select></div>
-        <div class="form-group"><label>Điện thoại</label><input type="text" id="m_DienThoai" /></div>
-        <div class="form-group"><label>Ghi chú</label><input type="text" id="m_GhiChu" /></div>
-      </div>
-      <div class="flex justify-between mt-4"><button class="btn-outline" onclick="closeModal('memberModal')">Đóng</button><button class="btn-primary" onclick="saveMember()">Lưu</button></div>
-    </div>
-  </div>
-
-  <div id="noteModal" class="modal-backdrop hidden">
-    <div class="glass-card modal" style="max-width:480px;">
-      <h3 class="mb-4">Ghi chú</h3>
-      <div class="form-group"><label>Tiêu đề *</label><input type="text" id="n_TieuDe" /></div>
-      <div class="form-group"><label>Mức độ</label><select id="n_MucDo"><option value="normal">Bình thường</option><option value="high">Quan trọng</option></select></div>
-      <div class="form-group"><label>Hộ liên quan</label><input type="text" id="n_HoLienQuan" /></div>
-      <div class="form-group"><label>Nội dung</label><textarea id="n_NoiDung" rows="4"></textarea></div>
-      <div class="flex justify-between mt-4"><button class="btn-outline" onclick="closeModal('noteModal')">Hủy</button><button class="btn-primary" onclick="saveNote()">Lưu</button></div>
-    </div>
-  </div>
-
-  <div id="userModal" class="modal-backdrop hidden">
-    <div class="glass-card modal" style="max-width:460px;">
-      <h3 class="mb-4">Tài khoản</h3>
-      <div class="form-group"><label>Tên đăng nhập *</label><input type="text" id="u_Username" /></div>
-      <div class="form-group"><label>Mật khẩu *</label><input type="text" id="u_Password" /></div>
-      <div class="form-group"><label>Họ tên *</label><input type="text" id="u_HoTen" /></div>
-      <div class="form-group"><label>Vai trò</label><select id="u_Role"><option value="user">Thành viên</option><option value="admin">Admin</option></select></div>
-      <div class="form-group flex items-center gap-2"><input type="checkbox" id="u_CanEdit" style="width:auto;" /><label style="margin:0;">Cho phép Sửa / Import</label></div>
-      <div class="form-group flex items-center gap-2"><input type="checkbox" id="u_CanExport" checked style="width:auto;" /><label style="margin:0;">Cho phép Xuất file</label></div>
-      <div class="form-group flex items-center gap-2"><input type="checkbox" id="u_Active" checked style="width:auto;" /><label style="margin:0;">Kích hoạt</label></div>
-      <div class="flex justify-between mt-4"><button class="btn-outline" onclick="closeModal('userModal')">Hủy</button><button class="btn-primary" onclick="saveUser()">Lưu</button></div>
-    </div>
-  </div>
-
-  <script>
-    let STATE = {
-      apiUrl: localStorage.getItem("thon_api_url") || "",
-      user: JSON.parse(localStorage.getItem("thon_user") || "null"),
-      danCu: JSON.parse(localStorage.getItem("thon_dancu") || "[]"),
-      ghiChu: JSON.parse(localStorage.getItem("thon_ghichu") || "[]"),
-      taiKhoan: [], parsedImport: [], filteredReport: []
-    };
-    window.onload = () => {
-      checkVersion();
-      if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
-      if (STATE.apiUrl) document.getElementById("apiUrlInput").value = STATE.apiUrl;
-      if (STATE.user && STATE.apiUrl) { showApp(); renderAll(); syncData(); }
-    };
-    async function checkVersion() {
-      try {
-        const r = await fetch("./version.json", { cache: "no-store" });
-        if (r.ok) { const v = await r.json(); if (v.version) document.getElementById("appVersionBadge").textContent = "v" + v.version; }
-      } catch (_) {}
-    }
-    async function callApi(payload) {
-      let res = await fetch("/api", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({...payload, apiUrl:STATE.apiUrl}) });
-      if (res.status === 404) res = await fetch(STATE.apiUrl, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) });
-      return res.json();
-    }
-    async function handleLogin() {
-      const apiUrl = document.getElementById("apiUrlInput").value.trim(), username = document.getElementById("loginUser").value.trim(), password = document.getElementById("loginPass").value.trim(), err = document.getElementById("loginError");
-      if (!apiUrl || !username || !password) { err.textContent = "Nhập đủ Link API, Tài khoản, Mật khẩu!"; err.classList.remove("hidden"); return; }
-      err.classList.add("hidden"); STATE.apiUrl = apiUrl; localStorage.setItem("thon_api_url", apiUrl);
-      try {
-        const res = await callApi({ action:"login", username, password });
-        if (!res.success) { err.textContent = res.message || "Sai thông tin đăng nhập"; err.classList.remove("hidden"); return; }
-        STATE.user = res.user; localStorage.setItem("thon_user", JSON.stringify(res.user)); showApp(); await syncData();
-      } catch (e) { err.textContent = "Lỗi kết nối API"; err.classList.remove("hidden"); }
-    }
-    function logout() { localStorage.removeItem("thon_user"); location.reload(); }
-    function showApp() {
-      document.getElementById("loginScreen").classList.add("hidden"); document.getElementById("appScreen").classList.remove("hidden");
-      const u = STATE.user, isAdmin = u.Role === "admin", canEdit = isAdmin || String(u.CanEdit) === "true", canExport = isAdmin || String(u.CanExport) === "true";
-      document.getElementById("currentUserLabel").textContent = `${u.HoTen} (${isAdmin ? "Admin" : "Thành viên"})`;
-      if (isAdmin) document.getElementById("navAdmin").classList.remove("hidden");
-      document.querySelectorAll(".edit-only").forEach(el => { if (!canEdit) el.classList.add("hidden"); });
-      document.querySelectorAll(".export-only").forEach(el => { if (!canExport) el.classList.add("hidden"); });
-    }
-    async function syncData() {
-      const res = await callApi({ action:"syncAll", role:STATE.user.Role });
-      if (res.success) {
-        STATE.danCu = res.danCu || []; STATE.ghiChu = res.ghiChu || []; STATE.taiKhoan = res.taiKhoan || [];
-        localStorage.setItem("thon_dancu", JSON.stringify(STATE.danCu)); localStorage.setItem("thon_ghichu", JSON.stringify(STATE.ghiChu)); renderAll();
-      }
-    }
-    function switchTab(id, btn) {
-      ["tabData","tabReport","tabNotes","tabAdmin"].forEach(t => document.getElementById(t).classList.add("hidden"));
-      document.getElementById(id).classList.remove("hidden");
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active");
-    }
-    function calcAge(dob) {
-      if (!dob) return null;
-      const p = String(dob).trim().split(/[\/\-]/);
-      const y = p.length === 3 ? (p[0].length === 4 ? +p[0] : +p[2]) : (/^\d{4}$/.test(String(dob).trim()) ? +dob : null);
-      return y ? new Date().getFullYear() - y : null;
-    }
-    function renderAll() { renderStats(); renderDataView(); populateHouseholdFilter(); applyReportFilter(); renderNotes(); if (STATE.user.Role === "admin") renderUsersTable(); }
-    function renderStats() {
-      const active = STATE.danCu.filter(x => x.TinhTrang !== "Đã chết" && x.TinhTrang !== "Chuyển khẩu");
-      const hh = new Set(active.map(x => `${x.ChuHo}_${x.MaHo}`)).size;
-      const m = active.filter(x => String(x.GioiTinh).toLowerCase() === "nam").length;
-      const f = active.filter(x => String(x.GioiTinh).toLowerCase() === "nữ").length;
-      const eld = active.filter(x => { const a = calcAge(x.NgaySinh); return a !== null && a >= 60; }).length;
-      document.getElementById("quickStats").innerHTML = `
-        <div class="glass-card stat-box"><div class="label">Số hộ</div><div class="value">${hh}</div></div>
-        <div class="glass-card stat-box"><div class="label">Nhân khẩu</div><div class="value">${active.length}</div></div>
-        <div class="glass-card stat-box"><div class="label">Nam / Nữ</div><div class="value">${m} / ${f}</div></div>
-        <div class="glass-card stat-box"><div class="label">Từ 60 tuổi</div><div class="value">${eld}</div></div>
-      `;
-    }
-    function badge(s) {
-      if (s === "Đã chết") return `<span class="badge bg-red">${s}</span>`;
-      if (s === "Tạm trú" || s === "Tạm vắng") return `<span class="badge bg-amber">${s}</span>`;
-      if (s === "Chuyển khẩu") return `<span class="badge bg-blue">${s}</span>`;
-      return `<span class="badge bg-green">${s || "Còn sống"}</span>`;
-    }
-    function renderDataView() {
-      const q = document.getElementById("searchDataInput").value.trim().toLowerCase(), mode = document.getElementById("viewModeSelect").value, canEdit = STATE.user.Role === "admin" || String(STATE.user.CanEdit) === "true";
-      const list = STATE.danCu.filter(r => !q || [r.HoTen,r.SoCCCD,r.ChuHo,r.MaHo].some(v => String(v||"").toLowerCase().includes(q)));
-      const c = document.getElementById("dataContainer");
-      if (!list.length) { c.innerHTML = `<div class="glass-card panel" style="text-align:center;color:var(--muted);">Chưa có dữ liệu.</div>`; return; }
-      if (mode === "flat") {
-        c.innerHTML = `<div class="glass-card panel"><div class="table-wrap"><table><thead><tr><th>TT</th><th>Chủ hộ / SHK</th><th>Họ tên</th><th>Quan hệ</th><th>Ngày sinh</th><th>Giới tính</th><th>CCCD</th><th>Tình trạng</th>${canEdit?"<th>Thao tác</th>":""}</tr></thead><tbody>${list.map((r,i)=>`<tr><td>${i+1}</td><td><b>${r.ChuHo||""}</b><br><small>${r.MaHo||""}</small></td><td><b>${r.HoTen}</b></td><td>${r.QuanHe||""}</td><td>${r.NgaySinh||""}</td><td>${r.GioiTinh||""}</td><td>${r.SoCCCD||""}</td><td>${badge(r.TinhTrang)}</td>${canEdit?`<td><button class="btn-outline btn-sm" onclick="openMemberModal('${r.ID}')">Sửa</button> <button class="btn-danger btn-sm" onclick="deleteMember('${r.ID}')">Xóa</button></td>`:""}</tr>`).join("")}</tbody></table></div></div>`;
-      } else {
-        const g = {}; list.forEach(r => { const k = `${r.ChuHo||"Chưa rõ"}|||${r.MaHo||""}`; (g[k] = g[k] || []).push(r); });
-        c.innerHTML = Object.entries(g).map(([k,ms],idx)=>{ const [ch,mh]=k.split("|||"); return `<div class="glass-card hh-card"><div class="hh-header" onclick="this.nextElementSibling.classList.toggle('hidden')"><b>${idx+1}. Hộ: ${ch} ${mh?`(${mh})`:""}</b><div class="flex items-center gap-2"><span class="badge bg-blue">${ms.length} người</span>${canEdit?`<button class="btn-primary btn-sm" onclick="event.stopPropagation();openMemberModal('','${ch.replace(/'/g,"\'")}','${mh.replace(/'/g,"\'")}')">+ Thêm</button>`:""}</div></div><div class="table-wrap" style="border:none;border-radius:0;"><table><thead><tr><th>TT</th><th>Họ tên</th><th>Quan hệ</th><th>Ngày sinh</th><th>Giới tính</th><th>CCCD</th><th>Ngày cấp</th><th>Nơi cấp</th><th>Tình trạng</th>${canEdit?"<th>Thao tác</th>":""}</tr></thead><tbody>${ms.map((m,i)=>`<tr><td>${i+1}</td><td><b>${m.HoTen}</b></td><td>${m.QuanHe||""}</td><td>${m.NgaySinh||""}</td><td>${m.GioiTinh||""}</td><td>${m.SoCCCD||""}</td><td>${m.NgayCap||""}</td><td>${m.NoiCap||""}</td><td>${badge(m.TinhTrang)}</td>${canEdit?`<td><button class="btn-outline btn-sm" onclick="openMemberModal('${m.ID}')">Sửa</button> <button class="btn-danger btn-sm" onclick="deleteMember('${m.ID}')">Xóa</button></td>`:""}</tr>`).join("")}</tbody></table></div></div>`; }).join("");
-      }
-    }
-    function handleExcelUpload(e) {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        const wb = XLSX.read(evt.target.result, { type:"binary", cellDates:true });
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header:1, defval:"" });
-        const parsed = []; let ch = "", mh = "";
-        const fd = v => v instanceof Date ? `${String(v.getDate()).padStart(2,"0")}/${String(v.getMonth()+1).padStart(2,"0")}/${v.getFullYear()}` : String(v||"").trim();
-        rows.forEach(row => {
-          const cells = row.map(x => String(x||"").trim()), j = cells.join(" ").trim();
-          if (!j) return;
-          const m = j.match(/Hộ\s*gia\s*đình\s+([^-
-]+)(?:-\s*(?:Số\s*sổ\s*hộ\s*khẩu|Số\s*SHK|SHK)?\s*[:\-]?\s*(.*))?/i);
-          if (m) { ch = (m[1]||"").trim(); mh = (m[2]||"").replace(/Số\s*sổ\s*hộ\s*khẩu/i,"").trim(); return; }
-          if (cells[0] === "TT" || cells[1] === "Họ và tên" || cells[0] === "+") return;
-          if (cells[1]) {
-            parsed.push({ ID:"DC_"+Date.now()+"_"+Math.random().toString(36).slice(2,6), MaHo:mh, ChuHo:ch||cells[1], QuanHe:ch&&cells[1].toLowerCase()===ch.toLowerCase()?"Chủ hộ":"Thành viên", HoTen:cells[1], NgaySinh:fd(row[2]), GioiTinh:cells[3], SoCCCD:cells[4], NgayCap:fd(row[5]), NoiCap:cells[6], TinhTrang:cells[7]||"Còn sống", DienThoai:cells[8], GhiChu:cells[9] });
-          }
-        });
-        e.target.value = "";
-        if (!parsed.length) return alert("Không đọc được dữ liệu hợp lệ!");
-        STATE.parsedImport = parsed;
-        document.getElementById("importInfoText").textContent = `Đọc được ${parsed.length} nhân khẩu từ "${file.name}".`;
-        document.getElementById("importPreviewBody").innerHTML = parsed.slice(0,100).map((r,i)=>`<tr><td>${i+1}</td><td><b>${r.ChuHo}</b> ${r.MaHo?`(${r.MaHo})`:""}</td><td>${r.HoTen}</td><td>${r.NgaySinh}</td><td>${r.GioiTinh}</td><td>${r.SoCCCD}</td><td>${r.TinhTrang}</td></tr>`).join("");
-        document.getElementById("importModal").classList.remove("hidden");
-      };
-      reader.readAsBinaryString(file);
-    }
-    async function confirmImportExcel() {
-      const mode = document.getElementById("importModeSelect").value; closeModal("importModal");
-      const res = await callApi({ action:"saveDanCu", mode, records:STATE.parsedImport });
-      if (res.success) { await syncData(); alert("Đồng bộ thành công!"); }
-    }
-    function downloadSampleExcel() {
-      const ws = XLSX.utils.aoa_to_sheet([
-        ["Hộ gia đình Nguyễn Văn Anh - Số sổ hộ khẩu 01020304"],
-        ["TT","Họ và tên","Ngày tháng năm sinh","Giới tính","Số căn cước","Ngày cấp","Nơi cấp","Tình trạng"],
-        [1,"Nguyễn Văn Anh","12/05/1975","Nam","025075001234","10/05/2021","Cục CS QLHC về TTXH","Còn sống"]
-      ]);
-      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Mau"); XLSX.writeFile(wb, "Mau_DanCu_Thon.xlsx");
-    }
-    function openMemberModal(id="", dch="", dmh="") {
-      const it = STATE.danCu.find(x=>x.ID===id)||{};
-      document.getElementById("m_ID").value = it.ID||""; document.getElementById("m_ChuHo").value = it.ChuHo||dch; document.getElementById("m_MaHo").value = it.MaHo||dmh;
-      document.getElementById("m_HoTen").value = it.HoTen||""; document.getElementById("m_QuanHe").value = it.QuanHe||(dch?"Thành viên":"Chủ hộ");
-      document.getElementById("m_NgaySinh").value = it.NgaySinh||""; document.getElementById("m_GioiTinh").value = it.GioiTinh||"Nam";
-      document.getElementById("m_SoCCCD").value = it.SoCCCD||""; document.getElementById("m_NgayCap").value = it.NgayCap||"";
-      document.getElementById("m_NoiCap").value = it.NoiCap||"Cục CS QLHC về TTXH"; document.getElementById("m_TinhTrang").value = it.TinhTrang||"Còn sống";
-      document.getElementById("m_DienThoai").value = it.DienThoai||""; document.getElementById("m_GhiChu").value = it.GhiChu||"";
-      document.getElementById("memberModal").classList.remove("hidden");
-    }
-    async function saveMember() {
-      const record = { ID:document.getElementById("m_ID").value||("DC_"+Date.now()), ChuHo:document.getElementById("m_ChuHo").value.trim(), MaHo:document.getElementById("m_MaHo").value.trim(), HoTen:document.getElementById("m_HoTen").value.trim(), QuanHe:document.getElementById("m_QuanHe").value.trim(), NgaySinh:document.getElementById("m_NgaySinh").value.trim(), GioiTinh:document.getElementById("m_GioiTinh").value, SoCCCD:document.getElementById("m_SoCCCD").value.trim(), NgayCap:document.getElementById("m_NgayCap").value.trim(), NoiCap:document.getElementById("m_NoiCap").value.trim(), TinhTrang:document.getElementById("m_TinhTrang").value, DienThoai:document.getElementById("m_DienThoai").value.trim(), GhiChu:document.getElementById("m_GhiChu").value.trim() };
-      if (!record.ChuHo || !record.HoTen) return alert("Nhập Chủ hộ và Họ tên!");
-      closeModal("memberModal"); await callApi({ action:"saveDanCu", mode:"upsert", record }); await syncData();
-    }
-    async function deleteMember(id) { if (confirm("Xóa nhân khẩu này?")) { await callApi({ action:"saveDanCu", mode:"delete", id }); await syncData(); } }
-    function populateHouseholdFilter() {
-      const sel = document.getElementById("repHousehold"), cur = sel.value, hs = [...new Set(STATE.danCu.map(x=>x.ChuHo).filter(Boolean))].sort();
-      sel.innerHTML = `<option value="">-- Tất cả (${hs.length}) --</option>` + hs.map(h=>`<option value="${h}">${h}</option>`).join(""); sel.value = cur;
-    }
-    function applyReportFilter() {
-      const nq = document.getElementById("repName").value.trim().toLowerCase(), hq = document.getElementById("repHousehold").value, gq = document.getElementById("repGender").value, minA = document.getElementById("repAgeMin").value!==""?+document.getElementById("repAgeMin").value:null, maxA = document.getElementById("repAgeMax").value!==""?+document.getElementById("repAgeMax").value:null, sq = document.getElementById("repStatus").value;
-      STATE.filteredReport = STATE.danCu.filter(r => {
-        if (nq && !`${r.HoTen} ${r.SoCCCD}`.toLowerCase().includes(nq)) return false;
-        if (hq && r.ChuHo !== hq) return false;
-        if (gq && String(r.GioiTinh).toLowerCase() !== gq.toLowerCase()) return false;
-        if (sq && r.TinhTrang !== sq) return false;
-        const a = calcAge(r.NgaySinh);
-        if (minA!==null && (a===null||a<minA)) return false;
-        if (maxA!==null && (a===null||a>maxA)) return false;
-        return true;
-      });
-      document.getElementById("reportSummaryText").textContent = `Kết quả: ${STATE.filteredReport.length} nhân khẩu`;
-      document.getElementById("reportTableBody").innerHTML = STATE.filteredReport.map((r,i)=>`<tr><td>${i+1}</td><td><b>${r.ChuHo||""}</b> ${r.MaHo?`(${r.MaHo})`:""}</td><td><b>${r.HoTen}</b></td><td>${r.QuanHe||""}</td><td>${r.NgaySinh||""}</td><td>${calcAge(r.NgaySinh)??"-"}</td><td>${r.GioiTinh||""}</td><td>${r.SoCCCD||""}</td><td>${badge(r.TinhTrang)}</td></tr>`).join("");
-    }
-    function resetReportFilter() { ["repName","repHousehold","repGender","repAgeMin","repAgeMax","repStatus"].forEach(id=>document.getElementById(id).value=""); applyReportFilter(); }
-    function exportReportExcel() {
-      if (!STATE.filteredReport.length) return alert("Không có dữ liệu!");
-      const ws = XLSX.utils.json_to_sheet(STATE.filteredReport.map((r,i)=>({ TT:i+1, "Chủ hộ":r.ChuHo||"", "Số SHK":r.MaHo||"", "Họ và tên":r.HoTen||"", "Quan hệ":r.QuanHe||"", "Ngày sinh":r.NgaySinh||"", "Tuổi":calcAge(r.NgaySinh)??"", "Giới tính":r.GioiTinh||"", "Số CCCD":r.SoCCCD||"", "Tình trạng":r.TinhTrang||"" })));
-      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "BaoCao"); XLSX.writeFile(wb, `BaoCao_DanSo_${new Date().toISOString().slice(0,10)}.xlsx`);
-    }
-    function renderNotes() {
-      const canEdit = STATE.user.Role === "admin" || String(STATE.user.CanEdit) === "true", c = document.getElementById("notesContainer");
-      c.innerHTML = STATE.ghiChu.length ? STATE.ghiChu.map(n=>`<div class="glass-card note-card ${n.MucDo==="high"?"high":""} ${n.TrangThai==="done"?"done":""}"><div><span class="badge ${n.MucDo==="high"?"bg-red":"bg-blue"}">${n.MucDo==="high"?"Quan trọng":"Ghi chú"}</span> <small style="color:var(--muted)">${n.NgayTao||""}</small><h4 style="margin:8px 0 4px;">${n.TieuDe}</h4>${n.HoLienQuan?`<div style="font-size:12px;color:var(--primary);font-weight:600;">Hộ: ${n.HoLienQuan}</div>`:""}<p style="font-size:13px;white-space:pre-line;">${n.NoiDung||""}</p></div><div class="flex justify-between items-center mt-4" style="border-top:1px solid var(--line);padding-top:8px;"><small style="color:var(--muted)">${n.NguoiTao||""}</small>${canEdit?`<div class="flex gap-2"><button class="btn-outline btn-sm" onclick="toggleNote('${n.ID}')">${n.TrangThai==="done"?"Mở lại":"Xong"}</button><button class="btn-danger btn-sm" onclick="delNote('${n.ID}')">Xóa</button></div>`:""}</div></div>`).join("") : `<div class="glass-card panel" style="text-align:center;color:var(--muted);">Chưa có ghi chú.</div>`;
-    }
-    function openNoteModal() { document.getElementById("n_TieuDe").value=""; document.getElementById("n_MucDo").value="normal"; document.getElementById("n_HoLienQuan").value=""; document.getElementById("n_NoiDung").value=""; document.getElementById("noteModal").classList.remove("hidden"); }
-    async function saveNote() {
-      const note = { ID:"NOTE_"+Date.now(), TieuDe:document.getElementById("n_TieuDe").value.trim(), MucDo:document.getElementById("n_MucDo").value, HoLienQuan:document.getElementById("n_HoLienQuan").value.trim(), NoiDung:document.getElementById("n_NoiDung").value.trim(), TrangThai:"open", NgayTao:new Date().toLocaleDateString("vi-VN"), NguoiTao:STATE.user.HoTen };
-      if (!note.TieuDe) return alert("Nhập tiêu đề!"); closeModal("noteModal"); await callApi({ action:"saveGhiChu", note }); await syncData();
-    }
-    async function toggleNote(id) { const n = STATE.ghiChu.find(x=>x.ID===id); if(!n)return; n.TrangThai = n.TrangThai==="done"?"open":"done"; await callApi({ action:"saveGhiChu", note:n }); await syncData(); }
-    async function delNote(id) { if(confirm("Xóa ghi chú?")){ await callApi({ action:"saveGhiChu", mode:"delete", id }); await syncData(); } }
-    function renderUsersTable() {
-      document.getElementById("usersTableBody").innerHTML = STATE.taiKhoan.map(u=>`<tr><td><b>${u.Username}</b></td><td>${u.HoTen}</td><td>${u.Role}</td><td>${String(u.CanEdit)==="true"?"Có":"Không"}</td><td>${String(u.CanExport)==="true"?"Có":"Không"}</td><td>${String(u.Active)==="true"?"Hoạt động":"Khóa"}</td><td><button class="btn-outline btn-sm" onclick="openUserModal('${u.Username}')">Sửa</button> ${u.Username!=="admin"?`<button class="btn-danger btn-sm" onclick="delUser('${u.Username}')">Xóa</button>`:""}</td></tr>`).join("");
-    }
-    function openUserModal(un="") {
-      const u = STATE.taiKhoan.find(x=>x.Username===un)||{};
-      document.getElementById("u_Username").value=u.Username||""; document.getElementById("u_Username").disabled=Boolean(un);
-      document.getElementById("u_Password").value=u.Password||""; document.getElementById("u_HoTen").value=u.HoTen||"";
-      document.getElementById("u_Role").value=u.Role||"user"; document.getElementById("u_CanEdit").checked=String(u.CanEdit)==="true";
-      document.getElementById("u_CanExport").checked=un?String(u.CanExport)==="true":true; document.getElementById("u_Active").checked=un?String(u.Active)==="true":true;
-      document.getElementById("userModal").classList.remove("hidden");
-    }
-    async function saveUser() {
-      const user = { Username:document.getElementById("u_Username").value.trim(), Password:document.getElementById("u_Password").value.trim(), HoTen:document.getElementById("u_HoTen").value.trim(), Role:document.getElementById("u_Role").value, CanEdit:document.getElementById("u_CanEdit").checked, CanExport:document.getElementById("u_CanExport").checked, Active:document.getElementById("u_Active").checked };
-      if (!user.Username||!user.Password||!user.HoTen) return alert("Điền đủ thông tin!"); closeModal("userModal"); await callApi({ action:"saveUser", user }); await syncData();
-    }
-    async function delUser(un) { if(confirm(`Xóa tài khoản "${un}"?`)){ await callApi({ action:"saveUser", mode:"delete", username:un }); await syncData(); } }
-    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
-  </script>
+      <div class="actions"><button type="button" id="saveResident" class="primary">Lưu nhân khẩu</button><button type="button" id="deleteResident" class="danger hidden">Xóa</button></div>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
 </body>
 </html>
