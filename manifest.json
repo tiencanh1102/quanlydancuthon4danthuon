@@ -1,0 +1,11 @@
+{
+  "name": "Quản Lý Dân Số Thôn",
+  "short_name": "Dân Số Thôn",
+  "description": "Ứng dụng quản lý hộ gia đình, nhân khẩu, báo cáo lọc đa điều kiện và ghi chú công việc thôn",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef2ff",
+  "theme_color": "#1d4ed8",
+  "orientation": "portrait-primary"
+}
