@@ -1,33 +1,34 @@
-# Quản lý dân cư thôn — V3.0.0
+# Quản lý dân cư thôn — V3.1.0
 
 ## 1. Kiến trúc triển khai
 
-Ứng dụng dùng một bộ mã nguồn web/PWA duy nhất cho máy tính, Android và iPhone:
+Dùng một bộ mã nguồn web/PWA duy nhất cho máy tính, Android và iPhone:
 
 - **GitHub**: lưu mã nguồn.
-- **Cloudflare Pages**: xuất bản giao diện web/PWA và Pages Function `/api` làm lớp trung gian.
+- **Cloudflare Pages**: phục vụ giao diện và Pages Function `/api` làm API trung gian.
 - **Google Apps Script + Google Sheets**: API và nguồn dữ liệu chung.
 - **Google Drive**: lưu ảnh căn cước theo thư mục hộ gia đình.
 
-Không cần build APK riêng. Trên điện thoại có thể dùng chức năng “Thêm vào màn hình chính” của trình duyệt.
+Không cần build APK riêng. Trên điện thoại có thể chọn “Thêm vào màn hình chính”. Giao diện tự co giãn cho màn hình điện thoại và máy tính.
 
-## 2. Nội dung V3
+## 2. Nội dung cập nhật V3.1
 
-- Nhập danh sách từ file **Excel `.xlsx`** theo mẫu đính kèm; từ chối `.xls` và `.csv`.
-- Mẫu Excel dùng font **Times New Roman**, có hướng dẫn riêng; Số SKH, CCCD và điện thoại đặt định dạng Text để giữ số 0 đầu.
-- Đọc Excel bằng `import-xlsx.js` được đóng gói cùng ứng dụng, không phụ thuộc CDN hoặc thư viện tải ngoài.
-- Tự gom thành một hộ khi **Số SKH và tên Chủ hộ** giống nhau sau khi chuẩn hóa chữ hoa/thường, dấu tiếng Việt và khoảng trắng.
-- Nếu cùng Số SKH nhưng tên Chủ hộ khác nhau, ứng dụng cảnh báo và tách thành các hộ riêng, không tự ý gộp.
-- Có màn hình xem trước số hộ, số thành viên, dòng bỏ qua và mã hộ có chủ hộ không nhất quán trước khi xác nhận nhập.
-- Có hai kiểu hiển thị: từng hộ riêng lẻ và danh sách nối tiếp; mỗi hộ vẫn có nút thu gọn/mở rộng.
-- Cài đặt thông tin hiển thị cho phép đổi tên “Quản lý dân cư thôn” và “Hệ thống dữ liệu hộ gia đình”; sau khi lưu, tiêu đề ngoài ứng dụng được cập nhật.
-- Mục “Đồng bộ ảnh & thông tin hệ thống” được chuyển xuống cuối Cài đặt và có công tắc ẩn/hiện kiểu iOS.
-- Giữ các chức năng quản lý hộ, thành viên, tạm trú, báo cáo, ghi chú, tài khoản và phân quyền trường dữ liệu từ V2.
-- Cập nhật Service Worker cache sang V3 để thiết bị tải bộ mã mới.
+- Bỏ nhãn trạng thái bị lặp bên dưới trường Tình trạng cư trú.
+- Chuyển thao tác ảnh CCCD sang cạnh trường Căn cước: biểu tượng kẹp giấy để đính kèm, biểu tượng xem khi đã có ảnh.
+- Bỏ cột Ghi chú/Ảnh CCCD mặc định khỏi bảng. Ghi chú vẫn được giữ trong dữ liệu và chỉnh sửa trong cửa sổ Sửa thành viên.
+- Mỗi hộ có nút `＋` cuối bảng để thêm cột tùy ý riêng cho hộ đó. Giá trị cột tùy ý được lưu cùng hồ sơ hộ và đồng bộ qua Google Sheets.
+- Tab Tổng quan hiển thị toàn bộ hộ và thành viên đang khớp tìm kiếm, luôn mở rộng và chỉ đọc. Muốn sửa phải vào tab Dữ liệu.
+- Tab Dữ liệu ở chế độ nối tiếp đánh số TT liên tục qua các hộ.
+- Tab Tổng hợp có 4 bộ lọc độc lập: nhóm tuổi/tình trạng cư trú, giới tính, năm sinh và Đảng viên. Khi chọn nhiều điều kiện, hệ thống kết hợp đồng thời (AND).
+- Nhóm tuổi gồm dưới 6, dưới 16, 18–27, 25–28, 60+, 70+, 80+, tạm trú và tạm vắng. Bộ lọc 25–28 được thêm theo hai con số trong yêu cầu; giữ nguyên 18–27 để không mất thống kê cũ.
+- Xuất báo cáo Word `.doc` có thể mở bằng Microsoft Word và Excel `.xlsx` thực sự (không phải đổi đuôi CSV).
+- Tạo tài khoản xem tạm thời theo số ngày. Hết hạn, máy chủ tự vô hiệu hóa tài khoản khi đăng nhập/kiểm tra phiên tiếp theo.
+- Sửa hộ, xóa hộ, mở Cài đặt và lưu thông tin hệ thống yêu cầu xác thực mật khẩu quản trị viên ở máy chủ. Mã quản trị chính là mật khẩu của tài khoản `admin`.
+- Cập nhật Service Worker cache lên V3.1.0 để thiết bị tải bản mới.
 
-## 3. Cột Excel theo mẫu
+## 3. Định dạng Excel nhập dữ liệu
 
-Giữ nguyên thứ tự và tên 13 cột trong sheet `Danh sách hộ`:
+Chỉ nhận `.xlsx`, theo mẫu `Mau_Nhap_Ho_Gia_Dinh_V3.xlsx`. Mẫu dùng font Times New Roman và định dạng Text cho Số SKH, CCCD, điện thoại. Các cột chính theo ảnh mẫu:
 
 1. Số SKH
 2. TT
@@ -43,13 +44,11 @@ Giữ nguyên thứ tự và tên 13 cột trong sheet `Danh sách hộ`:
 12. Tình trạng
 13. Ghi chú
 
-Mỗi dòng là một thành viên. Cột `Chủ hộ` là tên chủ hộ lặp lại cho các thành viên cùng hộ. Nếu dòng có quan hệ `Chủ hộ` nhưng cột Chủ hộ trống, ứng dụng lấy họ tên ở dòng đó làm tên chủ hộ.
-
-**Quan trọng:** Số SKH và CCCD phải được lưu dạng Text trong Excel. Nếu Excel đã xóa số 0 đầu khi lưu thành số, không phần mềm nào có thể khôi phục chắc chắn giá trị ban đầu. Mẫu đã định dạng các cột nhận dạng này là Text.
+Mẫu có thêm cột tùy chọn `Đảng viên` (cột N), bộ nhập nhận các giá trị Có/Không; 13 cột đầu vẫn giữ nguyên thứ tự theo ảnh mẫu. Cùng Số SKH và cùng tên Chủ hộ được gom vào một hộ. Cùng Số SKH nhưng khác tên chủ hộ được cảnh báo và tách riêng. CCCD được giữ dạng chuỗi để không mất số 0 đầu.
 
 ## 4. Cấu trúc đưa lên GitHub
 
-Giữ nguyên cấu trúc thư mục sau tại thư mục gốc repository:
+Đưa **toàn bộ nội dung** thư mục này vào thư mục gốc repository:
 
 ```text
 /
@@ -61,49 +60,50 @@ Giữ nguyên cấu trúc thư mục sau tại thư mục gốc repository:
   version.json
   icon.svg
   api.js
-  /functions
-    api.js
   Code_AppsScript_QuanLyDanCu.js
   README.md
+  /functions
+    api.js
 ```
+
+Không bỏ `import-xlsx.js`, file mẫu Excel hoặc thư mục `functions`.
 
 ## 5. Cập nhật Google Apps Script
 
-1. Sao lưu Google Sheets trước khi cập nhật.
+1. Sao lưu Google Sheets hiện tại trước khi thay mã.
 2. Mở Apps Script gắn với Google Sheets đang sử dụng.
-3. Thay mã bằng `Code_AppsScript_QuanLyDanCu.js` trong gói V3.
+3. Thay mã bằng `Code_AppsScript_QuanLyDanCu.js` trong gói V3.1.
 4. Lưu dự án.
-5. Chọn **Deploy → Manage deployments → Edit** (hoặc tạo deployment mới), chọn **Web app**, Execute as **Me**, Who has access **Anyone**.
+5. Chọn **Deploy → Manage deployments → Edit** (hoặc tạo deployment mới), loại **Web app**, Execute as **Me**, Who has access **Anyone**.
 6. Nếu URL Web App thay đổi, cập nhật biến môi trường `GAS_URL` trong Cloudflare Pages.
 
-Backend V3 giữ nguyên tên các sheet dữ liệu V2 (`Ho_Gia_Dinh`, `Tam_Tru`, `Ghi_Chu`, `Cau_Hinh`, `Tai_Khoan`) và bổ sung đọc/lưu hai cấu hình tiêu đề. Không xóa sheet cũ khi chạy init. Tuy vậy, hãy sao lưu trước khi cập nhật.
+Backend giữ tên các sheet `Ho_Gia_Dinh`, `Tam_Tru`, `Ghi_Chu`, `Cau_Hinh`, `Tai_Khoan`; bổ sung cột Đảng viên, JSON cột tùy ý và ngày hết hạn tài khoản. Hàm khởi tạo bổ sung các cột còn thiếu, không xóa sheet cũ. Dù vậy, phải sao lưu trước khi triển khai.
 
 ## 6. Cập nhật GitHub và Cloudflare
 
-1. Giải nén ZIP V3.
-2. Đưa **toàn bộ nội dung** vào repository GitHub, bao gồm cả `import-xlsx.js`, file mẫu `.xlsx` và thư mục `functions`.
-3. Commit/push lên GitHub.
-4. Kiểm tra Cloudflare Pages đang kết nối đúng repository và đúng branch.
-5. Trong Cloudflare Pages → Settings → Environment variables, đặt `GAS_URL` bằng URL Web App Apps Script (nếu chưa có).
-6. Deploy lại Pages. Chờ deployment hoàn tất rồi mở website.
-7. Nếu điện thoại vẫn hiện bản cũ, đóng PWA, mở lại website và tải lại; Service Worker V3 đã đổi cache key để yêu cầu tải bộ tài nguyên mới.
+1. Giải nén ZIP V3.1.
+2. Đưa toàn bộ tệp trong ZIP lên repository GitHub, giữ đúng đường dẫn `functions/api.js`.
+3. Commit/push lên branch Cloudflare Pages đang theo dõi.
+4. Trong Cloudflare Pages → Settings → Environment variables, kiểm tra biến `GAS_URL` trỏ đúng URL Apps Script Web App.
+5. Chờ Pages deploy thành công rồi mở website.
+6. Nếu điện thoại vẫn hiện giao diện cũ, đóng PWA và mở lại. Cache key đã đổi sang V3.1.0; có thể tải lại trang thêm một lần.
 
-`functions/api.js` là Pages Function xử lý `/api`; giữ đúng đường dẫn và không đổi thành tệp HTML.
-
-## 7. Tài khoản và bảo mật
+## 7. Tài khoản và xác thực quản trị
 
 - Tài khoản khởi tạo nếu sheet `Tai_Khoan` chưa có tài khoản: `admin` / `123456`.
-- Đổi mật khẩu ngay sau lần đăng nhập đầu tiên.
-- Tài khoản `viewer` chỉ nhận những trường đã được Trưởng khu cấp quyền; tài khoản `editor` có quyền sửa dữ liệu hộ.
-- Chỉ `admin` được thay đổi tên hiển thị và quản lý tài khoản.
-- Không chia sẻ tài khoản quản trị. Quyền truy cập ảnh còn phụ thuộc cài đặt chia sẻ Google Drive.
+- Đổi mật khẩu mặc định ngay sau lần đăng nhập đầu tiên.
+- Khi cần xác nhận thao tác quản trị, nhập mật khẩu hiện tại của tài khoản admin. Backend kiểm tra mật khẩu và cấp mã xác thực ngắn hạn 5 phút; thao tác sửa/xóa hộ và lưu cài đặt có kiểm tra lại grant ở máy chủ.
+- Tài khoản thành viên có thể đặt số ngày sử dụng. Để trống hoặc 0 là không đặt thời hạn; hết hạn, máy chủ tự khóa ở lần kiểm tra phiên/API tiếp theo.
+- Vai trò `viewer` chỉ nhận các trường được cấp quyền; `editor` được sửa dữ liệu thành viên. Quản lý tài khoản và cài đặt hệ thống dành cho `admin`.
 
-## 8. Kiểm thử đã thực hiện trong gói này
+## 8. Kiểm thử trong gói V3.1
 
-- Kiểm tra cú pháp JavaScript của mã giao diện, bộ đọc XLSX, Apps Script và Cloudflare Function.
-- Tạo file XLSX thử nghiệm theo đúng 13 cột; đọc được tiếng Việt, ngày Excel và CCCD có số 0 đầu.
-- Kiểm tra gom 2 thành viên cùng Số SKH + Chủ hộ vào một hộ.
-- Kiểm tra cùng Số SKH nhưng khác tên Chủ hộ được cảnh báo và tách riêng.
-- Kiểm tra mẫu Excel có font Times New Roman và định dạng Text cho Số SKH/CCCD/số điện thoại.
+Đã thực hiện kiểm tra tự động trong môi trường tạo mã:
 
-**Giới hạn kiểm thử:** môi trường tạo mã không có quyền truy cập Google Sheets/Drive và Cloudflare thật của bạn, nên không thể giả lập đăng nhập hay đồng bộ trực tiếp trên tài khoản đó. Sau khi deploy, hãy thử với bản sao Google Sheets trước khi nhập danh sách chính thức.
+- `node --check` cho JavaScript giao diện, bộ đọc XLSX, Apps Script và Cloudflare Function.
+- Đọc thử file XLSX mẫu và workbook kiểm thử có 3 dòng; giữ nguyên CCCD `034170012037`.
+- Kiểm tra gom nhóm: 3 thành viên được gom thành 2 hộ (2 + 1); trường Đảng viên Có/Không được nhận đúng.
+- Tạo file báo cáo XLSX bằng chức năng xuất trong giao diện và mở lại bằng thư viện đọc Excel để xác nhận cấu trúc workbook, 8 cột và dữ liệu mẫu.
+- Kiểm tra file mẫu có font Times New Roman; 13 cột theo mẫu; workbook mẫu được đọc đúng.
+
+**Giới hạn:** môi trường tạo mã không được kết nối vào Google Sheets/Drive và Cloudflare thật của bạn, vì vậy không thể xác nhận đăng nhập, quyền Drive hoặc đồng bộ production. Sau khi deploy, thử trên bản sao Google Sheets trước khi cập nhật dữ liệu chính thức.
