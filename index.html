@@ -1,134 +1,191 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Quản lý dân cư</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Thống Quản Lý Dân Cư Xã / Phường / Thôn</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main id="loginView" class="login-wrap">
-    <section class="login-card">
-      <div class="brand-mark">DC</div>
-      <h1>QUẢN LÝ DÂN CƯ</h1>
-      <p>Hệ thống quản lý hộ gia đình và nhân khẩu</p>
-      <form id="loginForm">
-        <label>Tên đăng nhập<input id="username" autocomplete="username" required></label>
-        <label>Mật khẩu<input id="password" type="password" autocomplete="current-password" required></label>
-        <button class="primary wide">Đăng nhập</button>
-        <div id="loginError" class="error"></div>
-      </form>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app-shell">
+    <header class="glass topbar">
+      <div class="brand">
+        <div class="brand-badge">QLDC</div>
+        <div>
+          <h1>Quản Lý Dân Cư</h1>
+          <p class="subtitle">Quản lý hộ khẩu, nhân khẩu, tạm trú/tạm vắng & đồng bộ dữ liệu</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <select id="roleSelect" class="glass-input" title="Phân quyền hiển thị">
+          <option value="admin">Quyền: Quản trị viên (Toàn quyền)</option>
+          <option value="editor">Quyền: Cán bộ nhập liệu (Thêm/Sửa/Xuất)</option>
+          <option value="viewer">Quyền: Tra cứu (Chỉ xem)</option>
+        </select>
+        <button id="btnOpenConfig" class="btn btn-ghost">Cấu hình Sync</button>
+        <button id="btnAddResident" class="btn btn-primary">+ Thêm nhân khẩu</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" id="statsGrid">
+      <div class="glass stat-card">
+        <span class="stat-label">Tổng nhân khẩu</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </div>
+      <div class="glass stat-card">
+        <span class="stat-label">Số hộ gia đình</span>
+        <strong class="stat-value" id="statHouseholds">0</strong>
+      </div>
+      <div class="glass stat-card">
+        <span class="stat-label">Thường trú</span>
+        <strong class="stat-value" id="statPermanent">0</strong>
+      </div>
+      <div class="glass stat-card">
+        <span class="stat-label">Tạm trú / Tạm vắng</span>
+        <strong class="stat-value" id="statTemp">0</strong>
+      </div>
     </section>
-  </main>
 
-  <div id="appView" class="app hidden">
-    <aside class="sidebar">
-      <div class="side-brand"><span class="brand-mark small">DC</span><div><b>QUẢN LÝ DÂN CƯ</b><small>Khu dân cư</small></div></div>
-      <nav>
-        <button class="nav active" data-tab="data">▦ <span>Dữ liệu</span></button>
-        <button class="nav" data-tab="filter">⌕ <span>Lọc dữ liệu</span></button>
-        <button class="nav" data-tab="reports">▤ <span>Báo cáo</span></button>
-        <button class="nav admin-only" data-tab="members">♙ <span>Thành viên</span></button>
-        <button class="nav admin-only" data-tab="settings">⚙ <span>Cài đặt</span></button>
-      </nav>
-      <div class="side-bottom"><div id="userLabel"></div><button id="logoutBtn" class="ghost wide">Đăng xuất</button></div>
-    </aside>
-
-    <section class="main">
-      <header class="topbar"><div><span class="eyebrow">HỆ THỐNG QUẢN LÝ</span><h2 id="pageTitle">Dữ liệu dân cư</h2></div><div class="top-actions"><span id="rolePill" class="pill">Thành viên</span><button id="refreshBtn" class="secondary">↻ Đồng bộ</button></div></header>
-      <div id="notice" class="notice hidden"></div>
-
-      <section id="tab-data" class="tab-panel">
-        <div class="stats">
-          <article class="stat"><span>Tổng hộ gia đình</span><b id="householdCount">0</b></article>
-          <article class="stat"><span>Tổng nhân khẩu</span><b id="residentCount">0</b></article>
-          <article class="stat"><span>Nam</span><b id="maleCount">—</b></article>
-          <article class="stat"><span>Nữ</span><b id="femaleCount">—</b></article>
-        </div>
-        <div class="toolbar">
-          <input id="searchBox" placeholder="Tìm theo họ tên hoặc mã hộ...">
-          <div class="toolbar-actions">
-            <button class="secondary admin-only" id="templateBtn">↓ Mẫu Excel</button>
-            <button class="secondary admin-only" id="importBtn">↑ Import Excel</button>
-            <button class="secondary admin-only" id="addColumnBtn">＋ Thêm cột</button>
-            <button class="primary admin-only" id="addResidentBtn">＋ Thêm nhân khẩu</button>
-            <input id="excelFile" type="file" accept=".xlsx,.xls,.csv" hidden>
-          </div>
-        </div>
-        <div id="households" class="household-list"></div>
-      </section>
-
-      <section id="tab-filter" class="tab-panel hidden">
-        <div class="panel">
-          <h3>Bộ lọc nhân khẩu</h3>
-          <div class="filter-grid">
-            <label>Giới tính<select id="fGender"><option value="">Tất cả</option><option>Nam</option><option>Nữ</option><option>Khác</option></select></label>
-            <label>Tuổi từ<input id="fAgeMin" type="number" min="0" placeholder="Không giới hạn"></label>
-            <label>Tuổi đến<input id="fAgeMax" type="number" min="0" placeholder="Không giới hạn"></label>
-            <label>Tình trạng hộ<select id="fPoverty"><option value="">Tất cả</option><option>Hộ nghèo</option><option>Hộ cận nghèo</option><option>Không</option></select></label>
-            <label>Mã hộ<input id="fHousehold" placeholder="Nhập mã hộ"></label>
-            <label>Địa chỉ / tổ<input id="fAddress" placeholder="Nhập địa chỉ"></label>
-          </div>
-          <div class="actions"><button id="applyFilter" class="primary">Lọc dữ liệu</button><button id="clearFilter" class="secondary">Xóa điều kiện</button></div>
-        </div>
-        <div class="panel"><div class="panel-head"><h3>Kết quả lọc</h3><span id="filterCount" class="pill">0 kết quả</span></div><div class="table-wrap"><table id="filterTable"></table></div></div>
-      </section>
-
-      <section id="tab-reports" class="tab-panel hidden">
-        <div class="panel">
-          <div class="panel-head"><div><h3>Báo cáo dân cư</h3><p class="muted">Báo cáo dựa trên tập kết quả lọc gần nhất.</p></div><div class="actions"><button id="exportCsv" class="secondary">Xuất CSV</button><button id="printReport" class="primary">In / PDF</button></div></div>
-          <div id="reportSummary" class="stats compact"></div><div class="table-wrap"><table id="reportTable"></table></div>
-        </div>
-      </section>
-
-      <section id="tab-members" class="tab-panel hidden">
-        <div class="panel">
-          <div class="panel-head"><div><h3>Quản lý thành viên</h3><p class="muted">Tạo tài khoản và cấp quyền theo từng trường dữ liệu.</p></div><button id="newMemberBtn" class="primary">＋ Tạo thành viên</button></div>
-          <div class="table-wrap"><table id="membersTable"></table></div>
-        </div>
-        <div id="memberEditor" class="panel hidden">
-          <h3 id="memberEditorTitle">Tạo tài khoản</h3>
-          <div class="filter-grid">
-            <label>Tên đăng nhập<input id="mUsername"></label><label>Tên hiển thị<input id="mName"></label><label>Mật khẩu tạm<input id="mPassword" type="password"></label>
-          </div>
-          <h4>Quyền truy cập trường dữ liệu</h4><div id="permissionGrid" class="permission-grid"></div>
-          <div class="actions"><button id="saveMember" class="primary">Lưu thành viên</button><button id="cancelMember" class="secondary">Hủy</button></div>
-        </div>
-      </section>
-
-      <section id="tab-settings" class="tab-panel hidden">
-        <div class="panel">
-          <h3>Trường dữ liệu tùy chỉnh</h3><p class="muted">Thêm cột sẽ bổ sung trường dữ liệu cho từng nhân khẩu. Quyền xem trường mới mặc định chỉ dành cho Admin cho đến khi bạn cấp quyền.</p>
-          <div class="inline-form"><input id="newColumnName" placeholder="Tên cột mới, ví dụ: Số điện thoại"><button id="saveColumn" class="primary">＋ Thêm cột</button></div>
-          <div id="columnsList" class="column-list"></div>
-        </div>
-        <div class="panel"><h3>Thông tin hệ thống</h3><p>Đồng bộ dữ liệu qua Cloudflare Worker đến Google Sheets. Không lưu khóa bí mật trong trình duyệt.</p><p class="muted">Đổi mật khẩu quản trị định kỳ và chỉ cấp tài khoản cho người có thẩm quyền.</p></div>
-      </section>
+    <section class="glass toolbar">
+      <div class="search-box">
+        <input type="text" id="searchInput" class="glass-input" placeholder="Tìm theo họ tên, số CCCD, mã hộ, địa chỉ..." />
+      </div>
+      <div class="filter-group">
+        <select id="areaFilter" class="glass-input">
+          <option value="">Tất cả khu vực / thôn</option>
+        </select>
+        <select id="statusFilter" class="glass-input">
+          <option value="">Tất cả trạng thái</option>
+          <option value="Thường trú">Thường trú</option>
+          <option value="Tạm trú">Tạm trú</option>
+          <option value="Tạm vắng">Tạm vắng</option>
+        </select>
+        <label class="btn btn-ghost file-label">
+          Nhập CSV
+          <input type="file" id="csvInput" accept=".csv" hidden />
+        </label>
+        <button id="btnExportCsv" class="btn btn-ghost">Xuất CSV</button>
+        <button id="btnSyncNow" class="btn btn-ghost">Đồng bộ Sheets</button>
+      </div>
     </section>
+
+    <main class="glass table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã hộ</th>
+              <th>Họ và tên</th>
+              <th>CCCD / Định danh</th>
+              <th>Ngày sinh</th>
+              <th>Giới tính</th>
+              <th>Quan hệ chủ hộ</th>
+              <th>Khu vực / Địa chỉ</th>
+              <th>Trạng thái</th>
+              <th>Ghi chú</th>
+              <th class="col-actions">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="residentTableBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state hidden">
+        Chưa có dữ liệu nhân khẩu phù hợp. Nhấn <strong>+ Thêm nhân khẩu</strong> hoặc <strong>Nhập CSV</strong> để bắt đầu.
+      </div>
+    </main>
   </div>
 
-  <dialog id="residentDialog">
-    <form method="dialog" id="residentForm">
-      <div class="dialog-head"><h3 id="residentDialogTitle">Thêm nhân khẩu</h3><button type="button" class="icon-btn" id="closeResident">✕</button></div>
-      <input id="rId" type="hidden">
-      <div class="form-grid">
-        <label>Mã hộ khẩu *<input id="rHousehold" required></label>
-        <label>Họ và tên *<input id="rName" required></label>
-        <label>Quan hệ với chủ hộ<input id="rRelation"></label>
-        <label>Ngày sinh<input id="rDob" type="date"></label>
-        <label>Giới tính<select id="rGender"><option value="">Chọn</option><option>Nam</option><option>Nữ</option><option>Khác</option></select></label>
-        <label>Số CCCD<input id="rIdNumber"></label>
-        <label>Ngày cấp CCCD<input id="rIdDate" type="date"></label>
-        <label>Nơi cấp CCCD<input id="rIdPlace"></label>
-        <label>Điện thoại<input id="rPhone" inputmode="tel"></label>
-        <label>Địa chỉ cư trú<input id="rAddress"></label>
-        <label>Tình trạng hộ<select id="rPoverty"><option value="">Chưa xác định</option><option>Hộ nghèo</option><option>Hộ cận nghèo</option><option>Không</option></select></label>
-        <div id="customInputs" class="custom-inputs"></div>
+  <!-- Modal Thêm / Sửa nhân khẩu -->
+  <div id="residentModal" class="modal hidden">
+    <div class="glass modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Thêm nhân khẩu</h2>
+        <button id="btnCloseModal" class="icon-btn">&times;</button>
       </div>
-      <div class="actions"><button type="button" id="saveResident" class="primary">Lưu nhân khẩu</button><button type="button" id="deleteResident" class="danger hidden">Xóa</button></div>
-    </form>
-  </dialog>
-  <script src="/app.js"></script>
+      <form id="residentForm" class="form-grid">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label>Mã hộ gia đình *</label>
+          <input type="text" id="householdCode" class="glass-input" required placeholder="VD: HK-001" />
+        </div>
+        <div class="form-group">
+          <label>Họ và tên *</label>
+          <input type="text" id="fullName" class="glass-input" required placeholder="VD: Nguyễn Văn A" />
+        </div>
+        <div class="form-group">
+          <label>Số CCCD / Mã định danh</label>
+          <input type="text" id="idCard" class="glass-input" placeholder="12 chữ số" />
+        </div>
+        <div class="form-group">
+          <label>Ngày sinh</label>
+          <input type="date" id="dob" class="glass-input" />
+        </div>
+        <div class="form-group">
+          <label>Giới tính</label>
+          <select id="gender" class="glass-input">
+            <option value="Nam">Nam</option>
+            <option value="Nữ">Nữ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quan hệ với chủ hộ</label>
+          <input type="text" id="relation" class="glass-input" placeholder="Chủ hộ / Vợ / Con..." />
+        </div>
+        <div class="form-group">
+          <label>Khu vực / Thôn / Tổ</label>
+          <input type="text" id="area" class="glass-input" placeholder="VD: Thôn 4" />
+        </div>
+        <div class="form-group">
+          <label>Trạng thái cư trú</label>
+          <select id="status" class="glass-input">
+            <option value="Thường trú">Thường trú</option>
+            <option value="Tạm trú">Tạm trú</option>
+            <option value="Tạm vắng">Tạm vắng</option>
+          </select>
+        </div>
+        <div class="form-group full-span">
+          <label>Địa chỉ chi tiết</label>
+          <input type="text" id="address" class="glass-input" placeholder="Số nhà, đường/ngõ, thôn/xóm, xã/phường..." />
+        </div>
+        <div class="form-group full-span">
+          <label>Ghi chú</label>
+          <input type="text" id="note" class="glass-input" placeholder="Thông tin bổ sung, biến động..." />
+        </div>
+        <div class="modal-footer full-span">
+          <button type="button" id="btnCancelModal" class="btn btn-ghost">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu dữ liệu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Cấu hình Google Apps Script -->
+  <div id="configModal" class="modal hidden">
+    <div class="glass modal-content modal-sm">
+      <div class="modal-header">
+        <h2>Cấu hình Đồng bộ Google Sheets</h2>
+        <button id="btnCloseConfig" class="icon-btn">&times;</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full-span">
+          <label>Google Apps Script Web App URL</label>
+          <input type="url" id="webhookUrlInput" class="glass-input" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <p class="hint full-span">
+          Dữ liệu luôn được lưu cục bộ trên trình duyệt (localStorage). Khi cấu hình Web App URL, bạn có thể đẩy/đồng bộ dữ liệu lên Google Sheets.
+        </p>
+        <div class="modal-footer full-span">
+          <button type="button" id="btnSaveConfig" class="btn btn-primary">Lưu cấu hình</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
 </body>
 </html>
