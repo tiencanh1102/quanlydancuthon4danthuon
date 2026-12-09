@@ -1,0 +1,19 @@
+{
+  "name": "Quản lý dân cư thôn",
+  "short_name": "Dân cư thôn",
+  "description": "Quản lý hộ gia đình, nhân khẩu và báo cáo dân cư.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#edf5f5",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

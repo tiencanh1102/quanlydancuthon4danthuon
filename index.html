@@ -1,286 +1,119 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quản Lý Dân Cư — Hệ Thống Số Hóa Khu Dân Cư</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Quản lý dân cư thôn</title><link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf5f5;--ink:#102a2a;--muted:#607575;--card:rgba(255,255,255,.78);--line:#d7e6e4;--green:#0f766e;--green2:#14b8a6;--shadow:0 12px 35px #164e6320}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#c8f1e7 0,transparent 32%),radial-gradient(circle at 95% 30%,#dbeafe 0,transparent 30%),var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+header{position:sticky;top:0;z-index:10;background:#ffffffc9;backdrop-filter:blur(22px);border-bottom:1px solid #fff;padding:10px max(14px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#0f766e,#2dd4bf);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 6px 16px #0f766e44}.brand b{display:block;font-size:15px}.brand small{color:var(--muted);font-size:11px}
+.head-actions{display:flex;gap:7px;align-items:center}.pill{border-radius:99px;padding:8px 11px;background:#e0f2f1;color:#0f766e;font-size:11px;font-weight:800}.btn{padding:10px 13px;border-radius:12px;background:var(--green);color:white;font-weight:700;font-size:12px;box-shadow:0 5px 12px #0f766e22}.btn.secondary{background:#e5f1ef;color:#155e59;box-shadow:none}.btn.danger{background:#fee2e2;color:#b91c1c;box-shadow:none}.btn.small{padding:7px 10px;font-size:11px}
+main{max-width:1180px;margin:auto;padding:18px 14px 100px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:8px 0 18px}.welcome h1{font-size:23px;margin:0 0 4px}.welcome p{margin:0;color:var(--muted);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:15px}.kpi,.panel,.house{background:var(--card);backdrop-filter:blur(20px);border:1px solid #fff;border-radius:18px;box-shadow:var(--shadow)}.kpi{padding:14px}.kpi span{font-size:11px;color:var(--muted);font-weight:600}.kpi strong{display:block;font-size:23px;margin-top:4px}.kpi em{font-style:normal;font-size:10px;color:var(--muted)}
+.panel{padding:16px;margin-bottom:14px}.panel h2{font-size:16px;margin:0 0 12px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.field{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 11px;color:var(--ink);min-width:0;width:100%;font-size:12px}.field:focus{outline:2px solid #99f6e4;border-color:#0f766e}.search{flex:1;min-width:200px}.muted{color:var(--muted);font-size:11px}
+.house{margin:12px 0;overflow:hidden}.house-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:linear-gradient(110deg,#dff7f1,#f0fdfa);border-bottom:1px solid var(--line)}.house-title{font-weight:800;font-size:13px}.house-sub{font-size:11px;color:#47706b;margin-top:3px}.house-actions{display:flex;gap:6px;flex-wrap:wrap}.table-scroll{overflow:auto;width:100%}table{border-collapse:separate;border-spacing:0;width:100%;min-width:1260px;font-size:11px}th{position:sticky;top:0;background:#eaf4f2;color:#315b57;text-align:left;padding:10px 8px;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:7px 6px;border-bottom:1px solid #e7efee;background:#ffffff9c;vertical-align:middle}td input,td select{width:100%;min-width:92px;padding:7px;border:1px solid #dbe7e5;border-radius:8px;background:#fff;font-size:11px;color:#183b38}td .name-input{min-width:150px}td .note-input{min-width:130px}.status{font-weight:800;border-radius:99px;padding:5px 8px;white-space:nowrap}.s-thuong-tru{background:#dcfce7;color:#166534}.s-tam-tru{background:#dbeafe;color:#1d4ed8}.s-tam-vang{background:#fef3c7;color:#92400e}.s-chuyen-di,.s-da-mat{background:#fee2e2;color:#991b1b}
+.dock{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:8px 12px max(9px,env(safe-area-inset-bottom));background:#ffffffd9;backdrop-filter:blur(22px);border-top:1px solid #fff;display:flex;justify-content:center}.dock-inner{width:min(620px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.dock button{background:transparent;color:#66807d;border-radius:13px;padding:8px 4px;font-size:10px;font-weight:700}.dock button.active{background:#d8f5ee;color:#0f766e}.dock .ico{display:block;font-size:18px;margin-bottom:2px}
+.tab{display:none}.tab.active{display:block}
+.modal-bg{position:fixed;inset:0;background:#0b2525a6;z-index:50;display:grid;place-items:center;padding:14px}.modal{background:#f8fffd;border-radius:20px;width:min(720px,100%);max-height:92vh;overflow:auto;padding:18px;box-shadow:0 25px 80px #0004}.modal h2{margin:0 0 14px;font-size:18px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form-field label{display:block;font-size:10px;font-weight:700;color:#55716d;margin:0 0 5px}.form-field.full{grid-column:1/-1}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.note{padding:12px;border-radius:13px;background:#f0fdfa;border:1px solid #ccfbf1;margin:8px 0}.note textarea{min-height:90px}
+.login{min-height:100vh;display:grid;place-items:center;padding:18px}.login-card{width:min(390px,100%);padding:25px;border-radius:24px;background:#ffffffd9;backdrop-filter:blur(20px);box-shadow:var(--shadow);border:1px solid white}.login-card h1{font-size:22px;margin:10px 0 4px}.login-card p{font-size:12px;color:var(--muted);margin:0 0 18px}.login-card .field{margin:6px 0 10px}
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.report-box{padding:13px;border-radius:14px;background:#f0fdfa;border:1px solid #d5f1ea}.report-box b{display:block;font-size:19px}.report-box span{font-size:11px;color:var(--muted)}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(3,1fr)}.kpi{padding:11px}.kpi strong{font-size:20px}.welcome h1{font-size:19px}.house-head{align-items:flex-start;flex-direction:column}.house-actions{width:100%}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}}
+@media(max-width:420px){.kpis{grid-template-columns:repeat(2,1fr)}.head-actions .pill{display:none}main{padding-left:10px;padding-right:10px}.panel{padding:12px}}
+</style>
 </head>
 <body>
-  <div class="ambient-layer" aria-hidden="true">
-    <span class="orb orb-a"></span>
-    <span class="orb orb-b"></span>
-    <span class="orb orb-c"></span>
-  </div>
-
-  <div class="shell" id="appShell">
-    <!-- Top Header -->
-    <header class="glass topbar">
-      <div class="brand-wrap">
-        <div class="logo-mark">DC</div>
-        <div>
-          <h1 class="app-title">Quản Lý Dân Cư</h1>
-          <p class="app-sub" id="activeUserBanner">Đang xem: Khách tra cứu • Địa bàn: Toàn khu</p>
-        </div>
-      </div>
-
-      <div class="top-controls">
-        <button type="button" class="glass-btn icon-only" id="btnThemeToggle" title="Đổi giao diện Sáng / Tối">🌓</button>
-        <button type="button" class="glass-btn" id="btnOpenSyncModal">⚙️ Sync / API</button>
-        <button type="button" class="glass-btn accent-btn" id="btnOpenAuthModal">🔐 Tài khoản</button>
-      </div>
-    </header>
-
-    <!-- Swipeable 5-Tab Stage -->
-    <main class="stage" id="tabStage">
-      <!-- TAB 1: Hộ Gia Đình & Nhân Khẩu -->
-      <section class="tab-panel active" data-tab="0" id="tab-households">
-        <div class="kpi-grid">
-          <div class="glass kpi-card">
-            <span class="kpi-label">Tổng Hộ Gia Đình</span>
-            <strong class="kpi-value" id="kpiHouseholds">0</strong>
-            <span class="kpi-meta" id="kpiHouseholdsMeta">Thường trú / Tạm trú</span>
-          </div>
-          <div class="glass kpi-card">
-            <span class="kpi-label">Tổng Nhân Khẩu</span>
-            <strong class="kpi-value" id="kpiResidents">0</strong>
-            <span class="kpi-meta" id="kpiGenderMeta">Nam: 0 • Nữ: 0</span>
-          </div>
-          <div class="glass kpi-card">
-            <span class="kpi-label">Cử Tri (≥ 18 tuổi)</span>
-            <strong class="kpi-value" id="kpiVoters">0</strong>
-            <span class="kpi-meta" id="kpiAgeGroupMeta">Trẻ &lt;6t: 0 • Cao tuổi ≥60t: 0</span>
-          </div>
-          <div class="glass kpi-card">
-            <span class="kpi-label">Thường Trú / Tạm Trú</span>
-            <strong class="kpi-value" id="kpiResidencySplit">0 / 0</strong>
-            <span class="kpi-meta">Đang quản lý trên địa bàn</span>
-          </div>
-        </div>
-
-        <div class="glass action-bar">
-          <div class="filter-row">
-            <input type="search" id="hhSearchInput" class="glass-input" placeholder="Tìm mã hộ, chủ hộ, họ tên, CCCD, SĐT, địa chỉ..." />
-            <select id="hhAreaFilter" class="glass-input">
-              <option value="">Tất cả Xóm / Tổ / Ngõ</option>
-            </select>
-            <select id="hhCategoryFilter" class="glass-input">
-              <option value="">Tất cả phân loại hộ</option>
-              <option value="Thường trú">Thường trú</option>
-              <option value="Tạm trú">Tạm trú</option>
-              <option value="Hộ chính sách">Hộ chính sách</option>
-              <option value="Hộ cận nghèo">Hộ cận nghèo</option>
-            </select>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="glass-btn accent-btn" id="btnAddHousehold">+ Thêm Hộ Gia Đình</button>
-          </div>
-        </div>
-
-        <div id="householdListContainer" class="cards-stack"></div>
-      </section>
-
-      <!-- TAB 2: Bảng Tổng Hợp Dân Cư & Cột Tùy Chỉnh -->
-      <section class="tab-panel" data-tab="1" id="tab-summary">
-        <div class="glass action-bar">
-          <div class="filter-row">
-            <input type="search" id="sumSearchInput" class="glass-input" placeholder="Lọc nhanh trong bảng tổng hợp..." />
-            <select id="sumTagFilter" class="glass-input">
-              <option value="">Mọi nhóm đối tượng</option>
-              <option value="Cử tri (≥18t)">Cử tri (≥18t)</option>
-              <option value="Trẻ em (<6t)">Trẻ em (&lt;6t)</option>
-              <option value="Cao tuổi (≥60t)">Cao tuổi (≥60t)</option>
-            </select>
-            <input type="text" id="snapshotPeriodInput" class="glass-input narrow-input" placeholder="Kỳ chốt (VD: Q4/2026)" />
-          </div>
-          <div class="btn-row">
-            <button type="button" class="glass-btn" id="btnAddCustomColTop">+ Thêm cột mới</button>
-            <button type="button" class="glass-btn" id="btnExportSummaryCsv">⬇️ Xuất CSV (Excel)</button>
-            <button type="button" class="glass-btn accent-btn" id="btnSaveSnapshot">📌 Lưu chốt kỳ</button>
-          </div>
-        </div>
-
-        <div class="glass table-shell">
-          <div class="table-scroll">
-            <table class="data-table" id="summaryTable">
-              <thead id="summaryThead"></thead>
-              <tbody id="summaryTbody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="glass sub-panel">
-          <h3>Lịch sử chốt kỳ thống kê</h3>
-          <div id="snapshotHistoryList" class="history-list"></div>
-        </div>
-      </section>
-
-      <!-- TAB 3: Biến Động Nhân Khẩu & Đóng Góp Quỹ -->
-      <section class="tab-panel" data-tab="2" id="tab-movements">
-        <div class="two-col-grid">
-          <!-- Sổ biến động dân cư -->
-          <div class="glass sub-panel">
-            <div class="panel-head">
-              <div>
-                <h3>Sổ Biến Động Nhân Khẩu</h3>
-                <p class="muted">Nhập/xuất khẩu, sinh/mất, đăng ký tạm trú/tạm vắng</p>
-              </div>
-              <button type="button" class="glass-btn accent-btn" id="btnOpenMovementModal">+ Ghi biến động</button>
-            </div>
-            <div class="filter-row compact-mb">
-              <input type="text" id="movMonthFilter" class="glass-input narrow-input" placeholder="Kỳ MM/yyyy (VD: 12/2026)" />
-              <select id="movTypeFilter" class="glass-input">
-                <option value="">Tất cả loại biến động</option>
-                <option value="Nhập khẩu / Sinh mới">Nhập khẩu / Sinh mới</option>
-                <option value="Chuyển đi / Xóa khẩu">Chuyển đi / Xóa khẩu</option>
-                <option value="Đăng ký tạm trú">Đăng ký tạm trú</option>
-                <option value="Khai báo tạm vắng">Khai báo tạm vắng</option>
-                <option value="Qua đời">Qua đời</option>
-              </select>
-            </div>
-            <div id="movementListContainer" class="item-list"></div>
-          </div>
-
-          <!-- Đóng góp quỹ cộng đồng -->
-          <div class="glass sub-panel">
-            <div class="panel-head">
-              <div>
-                <h3>Quỹ & Đóng Góp Cộng Đồng</h3>
-                <p class="muted">Khuyến học, Đền ơn đáp nghĩa, Vệ sinh, An ninh & VietQR</p>
-              </div>
-              <button type="button" class="glass-btn accent-btn" id="btnOpenFundModal">+ Ghi đóng góp</button>
-            </div>
-            <div id="fundSummaryBar" class="mini-stats"></div>
-            <div id="fundListContainer" class="item-list"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: Hương Ước & Thông Báo Cộng Đồng -->
-      <section class="tab-panel" data-tab="3" id="tab-community">
-        <div class="two-col-grid">
-          <div class="glass sub-panel">
-            <div class="panel-head">
-              <h3>Hương Ước / Quy Ước Khu Dân Cư</h3>
-              <div class="btn-row">
-                <button type="button" class="glass-btn" id="btnCopyCharter">📋 Sao chép Zalo</button>
-                <button type="button" class="glass-btn accent-btn" id="btnSaveCharter">💾 Lưu hương ước</button>
-              </div>
-            </div>
-            <input type="text" id="charterTitleInput" class="glass-input full-w compact-mb" placeholder="Tiêu đề hương ước / quy ước..." />
-            <textarea id="charterBodyInput" rows="12" class="glass-input full-w" placeholder="Nội dung hương ước, quy tắc sinh hoạt cộng đồng..."></textarea>
-          </div>
-
-          <div class="glass sub-panel">
-            <div class="panel-head">
-              <h3>Thông Báo & Lịch Sinh Hoạt</h3>
-              <button type="button" class="glass-btn accent-btn" id="btnOpenNoticeModal">+ Tạo thông báo</button>
-            </div>
-            <p class="muted compact-mb">Lịch họp thôn/tổ, tiêm chủng, khám NVQS, vệ sinh môi trường...</p>
-            <div id="noticeListContainer" class="item-list"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: Cấu Hình Cột Dữ Liệu & Địa Bàn -->
-      <section class="tab-panel" data-tab="4" id="tab-config">
-        <div class="two-col-grid">
-          <!-- Cột mở rộng -->
-          <div class="glass sub-panel">
-            <div class="panel-head">
-              <h3>Cột Mở Rộng (customColumns)</h3>
-              <button type="button" class="glass-btn accent-btn" id="btnAddCustomColConfig">+ Thêm cột</button>
-            </div>
-            <p class="muted compact-mb">Đồng bộ tới thẻ nhân khẩu, bảng tổng hợp và cột trên Google Sheets.</p>
-            <div id="customColsList" class="item-list"></div>
-          </div>
-
-          <!-- Địa bàn Xóm / Tổ / Ngõ -->
-          <div class="glass sub-panel">
-            <div class="panel-head">
-              <h3>Danh Sách Xóm / Tổ / Ngõ</h3>
-              <button type="button" class="glass-btn accent-btn" id="btnAddAreaBtn">+ Thêm địa bàn</button>
-            </div>
-            <div class="inline-add-row compact-mb">
-              <input type="text" id="newAreaNameInput" class="glass-input" placeholder="Tên xóm / tổ / ngõ mới..." />
-              <input type="text" id="newAreaOfficerInput" class="glass-input" placeholder="Cán bộ phụ trách..." />
-            </div>
-            <div id="areasListContainer" class="item-list"></div>
-          </div>
-
-          <!-- Danh sách tài khoản cán bộ -->
-          <div class="glass sub-panel">
-            <div class="panel-head">
-              <h3>Tài Khoản Cán Bộ (Tai_Khoan)</h3>
-              <button type="button" class="glass-btn" id="btnOpenAccountModal">+ Cấp tài khoản</button>
-            </div>
-            <div id="accountsListContainer" class="item-list"></div>
-          </div>
-
-          <!-- Sao lưu & khôi phục JSON -->
-          <div class="glass sub-panel">
-            <div class="panel-head">
-              <h3>Sao Lưu & Khôi Phục JSON</h3>
-            </div>
-            <p class="muted compact-mb">Xuất toàn bộ cơ sở dữ liệu dân cư, biến động, quỹ, hương ước và cấu hình ra tệp JSON hoặc khôi phục lại.</p>
-            <div class="btn-row">
-              <button type="button" class="glass-btn accent-btn" id="btnBackupJson">⬇️ Tải bản sao lưu JSON</button>
-              <label class="glass-btn">
-                ⬆️ Khôi phục JSON
-                <input type="file" id="restoreJsonInput" accept="application/json,.json" hidden />
-              </label>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Bottom Dock Navigation -->
-    <nav class="glass dock" aria-label="Điều hướng chính">
-      <button type="button" class="dock-item active" data-goto="0">
-        <span class="dock-ico">🏠</span>
-        <span class="dock-lbl">Hộ & Nhân khẩu</span>
-      </button>
-      <button type="button" class="dock-item" data-goto="1">
-        <span class="dock-ico">📊</span>
-        <span class="dock-lbl">Bảng tổng hợp</span>
-      </button>
-      <button type="button" class="dock-item" data-goto="2">
-        <span class="dock-ico">🔄</span>
-        <span class="dock-lbl">Biến động & Quỹ</span>
-      </button>
-      <button type="button" class="dock-item" data-goto="3">
-        <span class="dock-ico">📜</span>
-        <span class="dock-lbl">Hương ước & TB</span>
-      </button>
-      <button type="button" class="dock-item" data-goto="4">
-        <span class="dock-ico">⚙️</span>
-        <span class="dock-lbl">Cấu hình & Địa bàn</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- Modal Container -->
-  <div class="modal-backdrop hidden" id="modalBackdrop">
-    <div class="glass modal-card" id="modalCard">
-      <div class="modal-head">
-        <h3 id="modalTitle">Tiêu đề</h3>
-        <button type="button" class="icon-btn" id="btnCloseModal">&times;</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-      <div class="modal-foot" id="modalFoot"></div>
-    </div>
-  </div>
-
-  <!-- Lightbox phóng to ảnh -->
-  <div class="lightbox hidden" id="lightboxOverlay">
-    <button type="button" class="lightbox-close" id="btnCloseLightbox">&times;</button>
-    <img id="lightboxImg" src="" alt="Ảnh phóng to" />
-    <div class="lightbox-caption" id="lightboxCaption"></div>
-  </div>
-
-  <div class="toast hidden" id="toastBox"></div>
-
-  <script src="app.js"></script>
-</body>
-</html>
+<div id="loginView" class="login"><div class="login-card"><div class="logo">⌂</div><h1>Quản lý dân cư thôn</h1><p>Hệ thống quản lý hộ gia đình và nhân khẩu</p><label class="muted">Tài khoản</label><input id="loginUser" class="field" value="admin" autocomplete="username"><label class="muted">Mật khẩu</label><input id="loginPass" class="field" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password"><button class="btn" style="width:100%;margin-top:8px" onclick="login()">Đăng nhập</button><p id="loginMsg" style="color:#b91c1c;margin-top:12px"></p><small class="muted">Tài khoản mặc định lần đầu: admin / 123456. Hãy đổi mật khẩu sau khi đăng nhập.</small></div></div>
+<div id="appView" class="hidden">
+<header><div class="brand"><div class="logo">⌂</div><div><b id="appName">Quản lý dân cư thôn</b><small>Hệ thống dữ liệu hộ gia đình</small></div></div><div class="head-actions"><span id="syncState" class="pill">Chưa đồng bộ</span><button class="btn secondary small" onclick="syncNow()">↻ Đồng bộ</button><button class="btn secondary small" onclick="switchTab('settings')">⚙ Cài đặt</button><button class="btn secondary small" onclick="logout()">Thoát</button></div></header>
+<main>
+<section id="tab-overview" class="tab active">
+<div class="welcome"><div><h1>Tổng quan dân cư</h1><p>Tra cứu nhanh thông tin hộ gia đình và nhân khẩu trong thôn</p></div><button class="btn" onclick="openHouseModal()">＋ Thêm hộ</button></div>
+<div class="kpis">
+<div class="kpi"><span>Tổng số hộ</span><strong id="kHouses">0</strong><em>Hộ gia đình</em></div>
+<div class="kpi"><span>Tổng nhân khẩu</span><strong id="kPeople">0</strong><em>Người</em></div>
+<div class="kpi"><span>Nam</span><strong id="kMale">0</strong><em>Nhân khẩu</em></div>
+<div class="kpi"><span>Nữ</span><strong id="kFemale">0</strong><em>Nhân khẩu</em></div>
+<div class="kpi"><span>Thường trú</span><strong id="kPermanent">0</strong><em>Nhân khẩu</em></div>
+<div class="kpi"><span>Tạm trú</span><strong id="kTemporary">0</strong><em>Nhân khẩu</em></div>
+</div>
+<div class="panel"><h2>Tra cứu dân cư</h2><div class="toolbar"><input id="searchBox" class="field search" placeholder="Tìm tên, số CCCD, năm sinh, xóm/ngõ..." oninput="renderHouseholds()"><button class="btn secondary" onclick="clearSearch()">Xóa lọc</button></div><p class="muted">Kết quả tìm kiếm sẽ hiển thị hộ gia đình có thành viên phù hợp.</p></div>
+<div id="overviewResults"></div>
+</section>
+<section id="tab-data" class="tab">
+<div class="welcome"><div><h1>Dữ liệu hộ gia đình</h1><p>Mỗi hộ là một bảng riêng, mỗi thành viên là một hàng</p></div><button class="btn" onclick="openHouseModal()">＋ Thêm hộ mới</button></div>
+<div class="toolbar" style="margin-bottom:12px"><input id="dataSearch" class="field search" placeholder="Lọc theo mã hộ, chủ hộ, số nhà..." oninput="renderHouseholds()"><button class="btn secondary" onclick="expandAll(true)">Mở tất cả</button><button class="btn secondary" onclick="expandAll(false)">Thu gọn</button></div>
+<div id="households"></div>
+</section>
+<section id="tab-report" class="tab">
+<div class="welcome"><div><h1>Tổng hợp & báo cáo</h1><p>Danh sách nhóm tuổi và tình trạng cư trú</p></div><button class="btn secondary" onclick="exportCsv()">⇩ Xuất CSV</button></div>
+<div class="report-grid" id="reportStats"></div>
+<div class="panel" style="margin-top:14px"><h2>Danh sách theo nhóm</h2><div class="toolbar"><select id="reportType" class="field" style="max-width:260px" onchange="renderReports()"><option value="child">Trẻ em dưới 6 tuổi</option><option value="military">Độ tuổi nghĩa vụ quân sự 18–27</option><option value="elder60">Người cao tuổi từ 60+</option><option value="elder70">Người cao tuổi từ 70+</option><option value="elder80">Người cao tuổi từ 80+</option><option value="tamtru">Tạm trú</option><option value="tamvang">Tạm vắng</option></select></div><div id="reportList" style="margin-top:12px"></div></div>
+</section>
+<section id="tab-notes" class="tab">
+<div class="welcome"><div><h1>Ghi chú công việc</h1><p>Sổ tay công việc, lịch họp, thông báo và hộ cần xác minh</p></div><button class="btn" onclick="addNote()">＋ Thêm ghi chú</button></div>
+<div id="notesList"></div>
+</section>
+<section id="tab-settings" class="tab">
+<div class="welcome"><div><h1>Cài đặt</h1><p>Cấu hình đồng bộ và tài khoản quản trị</p></div></div>
+<div class="panel"><h2>Đồng bộ ảnh (Ảnh căn cước)</h2><label class="muted">Link thư mục Google Drive lưu ảnh CCCD (để trống, sẽ bổ sung sau)</label><input id="driveFolder" class="field" placeholder="Dán link thư mục Google Drive khi sẵn sàng"><p class="muted">Ảnh căn cước sẽ được lưu theo thư mục Chủ hộ / Thành viên. Chức năng tải ảnh sẽ hoạt động sau khi cấu hình thư mục Drive và cấp quyền Apps Script.</p><button class="btn" onclick="saveSettings()">Lưu cài đặt</button></div>
+<div class="panel"><h2>Đổi mật khẩu</h2><div class="form-grid"><div class="form-field"><label>Mật khẩu hiện tại</label><input id="oldPass" class="field" type="password"></div><div class="form-field"><label>Mật khẩu mới</label><input id="newPass" class="field" type="password"></div></div><button class="btn" style="margin-top:10px" onclick="changePassword()">Cập nhật mật khẩu</button></div>
+<div class="panel"><h2>Thông tin hệ thống</h2><p class="muted">Google Sheets là nguồn dữ liệu chung. Các thiết bị tải dữ liệu từ máy chủ khi đồng bộ; dữ liệu cục bộ trống không được tự động ghi đè dữ liệu máy chủ.</p><p class="muted">API đi qua Cloudflare Pages Function tại đường dẫn /api.</p></div>
+</section>
+</main>
+<nav class="dock"><div class="dock-inner"><button class="active" data-tab="overview" onclick="switchTab('overview')"><span class="ico">⌂</span>Tổng quan</button><button data-tab="data" onclick="switchTab('data')"><span class="ico">▤</span>Dữ liệu</button><button data-tab="report" onclick="switchTab('report')"><span class="ico">▥</span>Tổng hợp</button><button data-tab="notes" onclick="switchTab('notes')"><span class="ico">✎</span>Ghi chú</button></div></nav>
+</div>
+<div id="modalRoot"></div>
+<script>
+const API='/api';
+const FIELDS=['name','dob','gender','cccd','issueDate','issuePlace','relation','residence','note','photoUrl'];
+const HEADERS=['TT','Họ và tên','Ngày tháng năm sinh','Giới tính','Căn cước','Ngày cấp','Nơi cấp','Số điện thoại','Quan hệ với chủ hộ','Tình trạng cư trú','Ghi chú / Ảnh CCCD'];
+let app={households:[],notes:[],settings:{driveFolderUrl:''},user:null};let collapsed={};let dirty=false;
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){$('syncState').textContent=msg;setTimeout(()=>$('syncState').textContent='Đã kết nối',2600)}
+function switchTab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));$('tab-'+t).classList.add('active');document.querySelectorAll('.dock button').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));if(t==='report')renderReports();if(t==='notes')renderNotes();window.scrollTo({top:0,behavior:'smooth'});}
+async function call(data){let r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let j=await r.json();if(!r.ok||j.ok===false)throw Error(j.error||'Lỗi kết nối máy chủ');return j}
+async function login(){let u=$('loginUser').value.trim(),p=$('loginPass').value;try{let r=await call({action:'login',username:u,password:p});app.user=r.user;sessionStorage.setItem('dc_user',JSON.stringify(r.user));$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');await pull();}catch(e){$('loginMsg').textContent=e.message}}
+function logout(){sessionStorage.removeItem('dc_user');app.user=null;$('appView').classList.add('hidden');$('loginView').classList.remove('hidden')}
+async function pull(){try{$('syncState').textContent='Đang tải...';let r=await call({action:'pull',auth:app.user});app.households=r.households||[];app.notes=r.notes||[];app.settings=r.settings||{driveFolderUrl:''};$('driveFolder').value=app.settings.driveFolderUrl||'';renderAll();$('syncState').textContent='Đã đồng bộ';dirty=false;}catch(e){toast('Lỗi đồng bộ');alert(e.message)}}
+async function push(){if(!app.user||app.user.role==='viewer')return;try{$('syncState').textContent='Đang lưu...';await call({action:'push',auth:app.user,households:app.households,notes:app.notes,settings:app.settings});dirty=false;$('syncState').textContent='Đã lưu máy chủ';}catch(e){toast('Lưu thất bại');alert(e.message)}}
+async function syncNow(){await pull()}
+function markDirty(){dirty=true}
+function renderAll(){renderKpis();renderHouseholds();renderReports();renderNotes()}
+function people(){return app.households.flatMap(h=>(h.members||[]).map((m,i)=>({...m,_house:h,_idx:i})));}
+function renderKpis(){let ps=people();$('kHouses').textContent=app.households.length;$('kPeople').textContent=ps.length;$('kMale').textContent=ps.filter(x=>x.gender==='Nam').length;$('kFemale').textContent=ps.filter(x=>x.gender==='Nữ').length;$('kPermanent').textContent=ps.filter(x=>x.residence==='Thường trú').length;$('kTemporary').textContent=ps.filter(x=>x.residence==='Tạm trú').length;}
+function renderHouseholds(){let q=(($('searchBox')?.value||'')+' '+($('dataSearch')?.value||'')).trim().toLowerCase();let matched=app.households.filter(h=>{let hay=[h.code,h.houseNo,h.head,h.hamlet,...(h.members||[]).flatMap(m=>[m.name,m.cccd,m.dob,m.phone,m.note])].join(' ').toLowerCase();return !q||hay.includes(q)});let html=matched.map(h=>houseHtml(h)).join('')||'<div class="panel muted">Chưa có hộ gia đình phù hợp. Bấm “Thêm hộ mới” để bắt đầu.</div>';$('households').innerHTML=html;$('overviewResults').innerHTML=matched.slice(0,5).map(h=>houseHtml(h,true)).join('')||'<div class="panel muted">Chưa có dữ liệu hộ gia đình.</div>';}
+function houseHtml(h,compact=false){let isCollapsed=!!collapsed[h.id];let members=h.members||[];return `<article class="house"><div class="house-head"><div><div class="house-title">${esc(h.code||'Chưa có mã hộ')} · ${esc(h.houseNo||'Chưa có số nhà')} — ${esc(h.head||'Chưa khai báo chủ hộ')}</div><div class="house-sub">${esc(h.hamlet||'Chưa khai báo xóm/ngõ')} · ${members.length} nhân khẩu</div></div><div class="house-actions"><button class="btn secondary small" onclick="toggleHouse('${h.id}')">${isCollapsed?'＋ Mở rộng':'− Thu gọn'}</button><button class="btn secondary small" onclick="openHouseModal('${h.id}')">Sửa hộ</button>${compact?'':`<button class="btn small" onclick="addMember('${h.id}')">＋ Thành viên</button><button class="btn danger small" onclick="deleteHouse('${h.id}')">Xóa hộ</button>`}</div></div>${isCollapsed?`<div class="muted" style="padding:10px 15px">Đã thu gọn · ${members.length} nhân khẩu</div>`:`<div class="table-scroll"><table><thead><tr>${HEADERS.map(x=>`<th>${x}</th>`).join('')}${compact?'':'<th>Thao tác</th>'}</tr></thead><tbody>${members.map((m,i)=>memberRow(h,m,i,compact)).join('')||`<tr><td colspan="11" class="muted" style="padding:16px">Hộ chưa có thành viên. ${compact?'':'Bấm “Thành viên” để thêm.'}</td></tr>`}</tbody></table></div>`}</article>`}
+function memberRow(h,m,i,compact){let dis=app.user?.role==='viewer'?'disabled':'';return `<tr><td>${i+1}</td><td><input class="name-input" ${dis} value="${esc(m.name)}" onchange="updateMember('${h.id}',${i},'name',this.value)"></td><td><input ${dis} value="${esc(m.dob)}" placeholder="dd/mm/yyyy hoặc yyyy" oninput="formatDob(this)" onchange="updateMember('${h.id}',${i},'dob',this.value)"></td><td><select ${dis} onchange="updateMember('${h.id}',${i},'gender',this.value)"><option ${m.gender==='Nam'?'selected':''}>Nam</option><option ${m.gender==='Nữ'?'selected':''}>Nữ</option><option value="" ${!m.gender?'selected':''}>—</option></select></td><td><input ${dis} value="${esc(m.cccd)}" inputmode="numeric" maxlength="12" placeholder="12 số" onchange="updateMember('${h.id}',${i},'cccd',this.value)"></td><td><input ${dis} value="${esc(m.issueDate)}" placeholder="dd/mm/yyyy" oninput="formatDob(this)" onchange="updateMember('${h.id}',${i},'issueDate',this.value)"></td><td><select ${dis} onchange="updateMember('${h.id}',${i},'issuePlace',this.value)"><option value="">Chọn nơi cấp</option>${['Cục CS QLHC về TTXH','Bộ Công an'].map(x=>`<option ${m.issuePlace===x?'selected':''}>${x}</option>`).join('')}<option value="Khác" ${m.issuePlace==='Khác'?'selected':''}>Khác</option></select></td><td><input ${dis} value="${esc(m.phone)}" placeholder="Số điện thoại" inputmode="tel" onchange="updateMember('${h.id}',${i},'phone',this.value)"></td><td><select ${dis} onchange="updateMember('${h.id}',${i},'relation',this.value)"><option value="">Chọn</option>${['Chủ hộ','Vợ','Chồng','Con','Bố','Mẹ','Ông','Bà','Cháu','Khác'].map(x=>`<option ${m.relation===x?'selected':''}>${x}</option>`).join('')}</select></td><td><select ${dis} onchange="updateMember('${h.id}',${i},'residence',this.value)"><option value="">Chọn</option>${['Thường trú','Tạm trú','Tạm vắng','Chuyển đi','Đã mất'].map(x=>`<option ${m.residence===x?'selected':''}>${x}</option>`).join('')}</select><div style="margin-top:5px"><span class="status ${statusClass(m.residence)}">${esc(m.residence||'Chưa rõ')}</span></div></td><td><input class="note-input" ${dis} value="${esc(m.note)}" placeholder="Ghi chú" onchange="updateMember('${h.id}',${i},'note',this.value)">${m.photoUrl?`<a href="${esc(m.photoUrl)}" target="_blank">Xem ảnh</a>`:''}<button class="btn secondary small" ${dis} onclick="pickPhoto('${h.id}',${i})">Ảnh CCCD</button><input id="photo_${h.id}_${i}" type="file" accept="image/*" capture="environment" hidden onchange="uploadMemberPhoto('${h.id}',${i},this.files[0])"></td>${compact?'':`<td><button class="btn secondary small" onclick="editMember('${h.id}',${i})">Sửa</button> <button class="btn danger small" onclick="deleteMember('${h.id}',${i})">×</button></td>`}</tr>`}
+function statusClass(s){return ({'Thường trú':'s-thuong-tru','Tạm trú':'s-tam-tru','Tạm vắng':'s-tam-vang','Chuyển đi':'s-chuyen-di','Đã mất':'s-da-mat'})[s]||''}
+function formatDob(el){let v=el.value.replace(/\D/g,'');if(v.length===8)el.value=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);else if(v.length===4)el.value=v;}
+function updateMember(hid,i,k,v){let h=app.households.find(x=>x.id===hid);if(!h)return;h.members[i][k]=v;if(k==='relation'&&v==='Chủ hộ'){h.head=h.members[i].name;}markDirty();renderKpis();}
+function toggleHouse(id){collapsed[id]=!collapsed[id];renderHouseholds()}
+function expandAll(v){app.households.forEach(h=>collapsed[h.id]=!v);renderHouseholds()}
+function clearSearch(){$('searchBox').value='';$('dataSearch').value='';renderHouseholds()}
+function openHouseModal(id){let h=app.households.find(x=>x.id===id)||{id:'h'+Date.now(),code:'',houseNo:'',head:'',hamlet:''};$('modalRoot').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><h2>${id?'Sửa thông tin hộ':'Thêm hộ gia đình'}</h2><div class="form-grid">${[['code','Mã hộ'],['houseNo','Số nhà'],['head','Tên chủ hộ'],['hamlet','Xóm / Ngõ']].map(([k,l])=>`<div class="form-field"><label>${l}</label><input id="hh_${k}" class="field" value="${esc(h[k])}"></div>`).join('')}</div><div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Hủy</button><button class="btn" onclick="saveHouse('${id||''}','${h.id}')">Lưu hộ</button></div></div></div>`}
+function saveHouse(oldId,id){let h=app.households.find(x=>x.id===oldId);let data={id,code:$('hh_code').value.trim(),houseNo:$('hh_houseNo').value.trim(),head:$('hh_head').value.trim(),hamlet:$('hh_hamlet').value.trim()};if(!data.code||!data.head){alert('Vui lòng nhập Mã hộ và Tên chủ hộ');return}if(h)Object.assign(h,data);else app.households.push({...data,members:[]});markDirty();closeModal();renderAll();push()}
+function deleteHouse(id){if(!confirm('Xóa toàn bộ hộ và các thành viên trong hộ này?'))return;app.households=app.households.filter(h=>h.id!==id);markDirty();renderAll();push()}
+function addMember(id){let h=app.households.find(x=>x.id===id);h.members.push({name:'',dob:'',gender:'',cccd:'',issueDate:'',issuePlace:'',relation:h.members.length?'':'Chủ hộ',residence:'Thường trú',note:'',photoUrl:''});markDirty();renderHouseholds();push()}
+function deleteMember(id,i){if(!confirm('Xóa thành viên này?'))return;let h=app.households.find(x=>x.id===id);h.members.splice(i,1);markDirty();renderAll();push()}
+function editMember(id,i){let h=app.households.find(x=>x.id===id),m=h.members[i];$('modalRoot').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><h2>Thông tin thành viên</h2><div class="form-grid">${[['name','Họ và tên'],['dob','Ngày sinh'],['gender','Giới tính'],['cccd','Căn cước'],['issueDate','Ngày cấp'],['issuePlace','Nơi cấp'],['phone','Số điện thoại'],['relation','Quan hệ với chủ hộ'],['residence','Tình trạng cư trú'],['note','Ghi chú']].map(([k,l])=>`<div class="form-field"><label>${l}</label><input id="mm_${k}" class="field" value="${esc(m[k])}"></div>`).join('')}</div><div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Đóng</button><button class="btn" onclick="saveMember('${id}',${i})">Lưu</button></div></div></div>`}
+function saveMember(id,i){let h=app.households.find(x=>x.id===id);['name','dob','gender','cccd','issueDate','issuePlace','phone','relation','residence','note'].forEach(k=>h.members[i][k]=$('mm_'+k).value);if(h.members[i].relation==='Chủ hộ')h.head=h.members[i].name;markDirty();closeModal();renderAll();push()}
+function closeModal(){$('modalRoot').innerHTML=''}
+function pickPhoto(hid,i){const el=$('photo_'+hid+'_'+i);if(el)el.click()}
+async function uploadMemberPhoto(hid,i,file){if(!file)return;if(file.size>8*1024*1024){alert('Ảnh tối đa 8 MB');return}try{toast('Đang tải ảnh CCCD...');const b64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file)});const h=app.households.find(x=>x.id===hid),m=h.members[i];const r=await call({action:'uploadImage',auth:app.user,base64:b64,mimeType:file.type||'image/jpeg',houseCode:h.code,head:h.head,memberName:m.name,cccd:m.cccd});m.photoUrl=r.url;markDirty();renderAll();await push();toast('Đã lưu ảnh CCCD');}catch(e){alert(e.message)}}
+function renderReports(){let ps=people(),year=new Date().getFullYear();let age=m=>{let y=String(m.dob||'').match(/(?:19|20)\d{2}/);return y?year-Number(y[0]):null};let counts=[['Dưới 6 tuổi',ps.filter(m=>age(m)<6).length],['Nghĩa vụ 18–27',ps.filter(m=>age(m)>=18&&age(m)<=27).length],['Từ 60 tuổi',ps.filter(m=>age(m)>=60).length],['Tạm trú',ps.filter(m=>m.residence==='Tạm trú').length]];$('reportStats').innerHTML=counts.map(x=>`<div class="report-box"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');let t=$('reportType')?.value||'child';let arr=ps.filter(m=>{let a=age(m);return t==='child'?a!==null&&a<6:t==='military'?a!==null&&a>=18&&a<=27:t==='elder60'?a!==null&&a>=60:t==='elder70'?a!==null&&a>=70:t==='elder80'?a!==null&&a>=80:t==='tamtru'?m.residence==='Tạm trú':m.residence==='Tạm vắng'});$('reportList').innerHTML=arr.length?`<div class="table-scroll"><table style="min-width:650px"><thead><tr><th>Họ tên</th><th>Năm sinh</th><th>CCCD</th><th>Hộ</th><th>Số nhà</th><th>Trạng thái</th></tr></thead><tbody>${arr.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.dob)}</td><td>${esc(m.cccd)}</td><td>${esc(m._house.code)}</td><td>${esc(m._house.houseNo)}</td><td>${esc(m.residence)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Không có dữ liệu trong nhóm này.</p>'}
+function renderNotes(){$('notesList').innerHTML=app.notes.map((n,i)=>`<div class="panel"><div class="toolbar"><b style="flex:1">${esc(n.title||'Ghi chú')}</b><button class="btn danger small" onclick="deleteNote(${i})">Xóa</button></div><p style="white-space:pre-wrap;font-size:12px">${esc(n.content)}</p><small class="muted">${esc(n.date||'')}</small></div>`).join('')||'<div class="panel muted">Chưa có ghi chú.</div>'}
+function addNote(){let title=prompt('Tiêu đề ghi chú:');if(title===null)return;let content=prompt('Nội dung ghi chú:')||'';app.notes.unshift({title,content,date:new Date().toLocaleString('vi-VN')});markDirty();renderNotes();push()}
+function deleteNote(i){if(!confirm('Xóa ghi chú?'))return;app.notes.splice(i,1);markDirty();renderNotes();push()}
+function saveSettings(){app.settings.driveFolderUrl=$('driveFolder').value.trim();push()}
+async function changePassword(){let oldPassword=$('oldPass').value,newPassword=$('newPass').value;if(newPassword.length<6){alert('Mật khẩu mới tối thiểu 6 ký tự');return}try{await call({action:'changePassword',auth:app.user,oldPassword,newPassword});alert('Đã đổi mật khẩu. Hãy đăng nhập lại.');logout()}catch(e){alert(e.message)}}
+function exportCsv(){let rows=[['Mã hộ','Số nhà','Xóm/Ngõ',...HEADERS]];app.households.forEach(h=>(h.members||[]).forEach((m,i)=>rows.push([h.code,h.houseNo,h.hamlet,i+1,m.name,m.dob,m.gender,m.cccd,m.issueDate,m.issuePlace,m.phone,m.relation,m.residence,m.note])));let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='bao-cao-dan-cu.csv';a.click();URL.revokeObjectURL(a.href)}
+// Khôi phục phiên đăng nhập; chỉ tải dữ liệu từ máy chủ, tuyệt đối không tự đẩy dữ liệu rỗng lên server.
+try{let u=sessionStorage.getItem('dc_user');if(u){app.user=JSON.parse(u);$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');pull()}}catch(e){}
+</script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script></body></html>
